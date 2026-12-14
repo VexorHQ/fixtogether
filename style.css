@@ -382,3 +382,75 @@ body[data-step="1"] .steps li:nth-child(1) button,body[data-step="2"] .steps li:
  #view-new .steps{order:1}#signHeading{order:2}#view-new>.grid{order:3}.commPrefs{order:4}#checkHeading{order:5}#caseForm{order:6}
 }
 @media(max-width:820px){.brand{left:44%;font-size:20px}.brand small{font-size:10.5px}#accessToggle{padding:8px 11px;font-size:13.5px}}
+
+/* v1.7 app screens: one step per screen, minimal scroll (JarvisAI ranking) */
+body[data-step="1"] .steps li:nth-child(1),body[data-step="2"] .steps li:nth-child(2),body[data-step="3"] .steps li:nth-child(3){background:linear-gradient(135deg,#155EEF,#07808D);color:#fff}
+body[data-step="1"] .steps li:nth-child(1) button,body[data-step="2"] .steps li:nth-child(2) button,body[data-step="3"] .steps li:nth-child(3) button{color:#fff}
+body[data-step="2"] .steps li:nth-child(1),body[data-step="3"] .steps li:nth-child(1),body[data-step="3"] .steps li:nth-child(2){background:#E3F2E8;color:#14532D}
+.ghostBtn{background:#fff;color:#155EEF;border:2px solid #B9D2F7}
+.stepNav{justify-content:space-between;margin-top:14px}
+details.panel summary,details summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
+@media(max-width:820px){
+ footer{display:none}
+ main{padding-bottom:8px}
+ .hero{padding:14px 16px 12px;border-radius:22px}
+ .hero .caseCard{display:none}
+ .hero h1{font-size:26px;line-height:1.12;margin:6px 0}
+ .hero p.lead{-webkit-line-clamp:2;font-size:14.5px;margin:6px 0}
+ .heroCtas{margin:10px 0 4px}.heroCta{min-height:48px}
+ #apiStatus{margin:6px 0 0}
+ /* step screens: only current step visible */
+ body[data-step="1"] .commPrefs,body[data-step="1"] #checkHeading,body[data-step="1"] #caseForm{display:none}
+ body[data-step="2"] .hero,body[data-step="2"] #signHeading,body[data-step="2"] #view-new>.grid,body[data-step="2"] #checkHeading,body[data-step="2"] #caseForm{display:none}
+ body[data-step="3"] .hero,body[data-step="3"] .commPrefs,body[data-step="3"] #signHeading,body[data-step="3"] #view-new>.grid{display:none}
+ body[data-view="cases"] .hero,body[data-view="how"] .hero{display:none}
+ .steps{margin:10px 0 4px}
+ .steps li button{padding:6px 12px 6px 7px;min-height:44px;font-size:14.5px}
+ h2{font-size:21px;margin:14px 0 10px}
+ .panel{padding:16px;border-radius:20px}
+ .frame{min-height:190px}.frame video{height:200px}
+ .commPrefs label.check{padding:9px 12px;margin:7px 0}
+ /* check form: compact 2-col fields, chips one swipe row each */
+ #caseForm{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px}
+ #caseForm .wide{grid-column:1/-1}
+ #caseForm label{margin:0;font-size:14px}
+ #caseForm input,#caseForm select,#caseForm textarea{padding:10px 12px}
+ .chips{display:flex;flex-wrap:nowrap;overflow-x:auto;padding:4px 2px 8px;scrollbar-width:none}
+ .chips::-webkit-scrollbar{display:none}
+ .chip{flex:0 0 auto;min-height:44px}
+ #caseForm textarea{rows:2}
+ .evidence{font-size:14px}
+}
+@media(max-width:820px){
+ .hero p.lead,.hero .kicker{display:none}
+ .hero h1{font-size:24px}.hero h1 br{display:none}
+ #apiStatus{font-size:12px;padding:8px 12px}
+ .frame{min-height:150px}.frame video{height:160px}
+ #view-new>.grid{gap:12px}
+ #view-new>.grid .panel .note{display:none}
+ #view-new>.grid label{margin:8px 0;font-size:14px}
+ #regions{max-height:120px;overflow:auto}
+ #transcript{height:64px}
+ .evidence{max-height:150px;overflow:auto}
+ .photoBox .note{display:none}
+ #caseForm textarea{height:56px}
+}
+[hidden]{display:none!important}
+body[data-step="1"] .commPrefs,body[data-step="1"] #checkHeading,body[data-step="1"] #caseForm{display:none}
+body[data-step="2"] .hero,body[data-step="2"] #signHeading,body[data-step="2"] #view-new>.grid,body[data-step="2"] #checkHeading,body[data-step="2"] #caseForm{display:none}
+body[data-step="3"] .hero,body[data-step="3"] .commPrefs,body[data-step="3"] #signHeading,body[data-step="3"] #view-new>.grid{display:none}
+body[data-view="cases"] .hero,body[data-view="how"] .hero{display:none}
+@media(max-width:820px){
+ .brand{top:8px}
+ body.accessOpen header{padding-bottom:12px}
+ body.accessOpen header .tools{display:flex;order:10;flex:1 1 100%;width:100%;margin:56px 0 0;justify-content:center;gap:8px}
+ body.accessOpen header .tools button{flex:1 1 30%;min-height:44px;padding:8px 6px;font-size:13.5px;white-space:normal}
+}
+@media(max-width:420px){
+ .steps{gap:6px;flex-wrap:nowrap}
+ .steps li{min-width:0}
+ .steps li button{padding:6px 9px 6px 6px;font-size:13.5px;gap:6px;white-space:nowrap}
+ .brand{left:40%}
+}
+.ic{width:17px;height:17px;vertical-align:-3px;flex:0 0 auto}
+button .ic,span .ic{margin-right:2px}
