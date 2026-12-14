@@ -42,6 +42,8 @@ let photoNames=[];
 $('#photoFile').onchange=e=>{const files=[...e.target.files].filter(f=>/^image\//.test(f.type)).slice(0,4);photoNames=files.map(f=>f.name.slice(0,120));$('#photoPreview').innerHTML=files.map(f=>'<figure><img alt="Photo evidence preview: '+esc(f.name)+'" src="'+URL.createObjectURL(f)+'"><figcaption>'+esc(f.name)+'</figcaption></figure>').join('')+(files.length?'<p class="note">'+files.length+' photo(s) on this device. File names will be saved with the case.</p>':'<p class="note">No image chosen.</p>')};
 document.body.dataset.view='new';$$('[data-view="new"]').forEach(x=>x.setAttribute('aria-current','page'));
 $('#tabCard').onclick=()=>$('#showCard').click();
+$('#heroCard').onclick=()=>$('#showCard').click();
+$('#heroStart').onclick=()=>{showView('new');document.querySelector('#view-new h2').scrollIntoView({behavior:prefs.calm?'auto':'smooth'});$('#camBtn').focus({preventScroll:true})};
 let installPrompt=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;$('#installApp').hidden=false});$('#installApp').onclick=async()=>{if(!installPrompt)return;installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;$('#installApp').hidden=true};
 const draftKey='fixtogether-draft';
 function saveDraft(){try{const f=$('#caseForm');localStorage.setItem(draftKey,JSON.stringify({transcript:$('#transcript').value,fields:Object.fromEntries(fieldNames.map(n=>[n,f.elements[n].value])),source:draftSource,lowLines,edited:[...editedFields],structured:[...structuredFields],transcriptEdited,at:new Date().toISOString()}));$('#draftMsg').textContent='Draft saved on this device only.'}catch{$('#draftMsg').textContent='Draft could not be saved (storage full).'}}
@@ -117,7 +119,7 @@ function renderCases(forceDetail=false){
  const list=cases().filter(c=>(!st||c.status===st)&&(!q||(c.issue+' '+c.location+' '+c.id+' '+c.status+' '+c.notes+' '+c.transcript+' '+c.action).toLowerCase().includes(q)))
   .sort((a,b)=>(isOverdue(b)-isOverdue(a))||(new Date(b.created)-new Date(a.created)));
  $('#caseList').innerHTML=list.length?list.map(c=>`<button class="caseItem" data-id="${esc(c.id)}"><b>${esc(c.issue)}</b> · ${esc(c.location)} · ${esc(c.status)}<br><small>Step ${statusStep(c).n} of 4 · ${esc(statusStep(c).label)}<br>${esc(c.id)} · ${new Date(c.created).toLocaleString()}${isOverdue(c)?' · <span class="badge overdue">reply overdue</span>':''}</small></button>`).join(''):'<p>No cases match. Save a confirmed case, or import a backup above.</p>';
- $$('.caseItem').forEach(b=>b.onclick=()=>showCase(b.dataset.id));
+ $$('.caseItem').forEach(b=>b.onclick=()=>{showCase(b.dataset.id);$('#caseDetail').scrollIntoView({behavior:prefs.calm?'auto':'smooth',block:'start'})});
  if(selectedId&&cases().some(c=>c.id===selectedId)&&(forceDetail||$('#caseDetail').hidden))showCase(selectedId);
 }
 $('#exportAll').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({app:'FixTogether',version:1,exported:new Date().toISOString(),cases:cases()},null,2)],{type:'application/json'}));a.download='fixtogether-backup.json';a.click();$('#importMsg').textContent='Backup exported. It contains full case records including transcripts — store it somewhere private.'};
