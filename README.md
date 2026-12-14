@@ -60,3 +60,6 @@ Submission loop closed (JarvisAI ranking): saving shows a confirmation card with
 
 ## v2.1.0
 Show card redesigned modern: glass card, logo header, ear-off SVG badge (no emoji), gradient headline, preference rows as pills, full-width close. Contact step blank bug fixed in v2.0 verified live.
+
+## v2.2.0
+Camera controls below the frame are two equal full-width columns matching the frame width; camera frame size unchanged.
