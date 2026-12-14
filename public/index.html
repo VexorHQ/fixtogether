@@ -3,7 +3,7 @@
 <body><a class="skip" href="#main">Skip to main content</a>
 <header><a class="brand" href="#"><img src="logo.svg" alt=""><span>FixTogether<small>ASL-first repairs</small></span></a>
 <nav aria-label="Main"><button data-view="new">New repair</button><button data-view="cases">My cases</button><button data-view="how">How it works</button></nav>
-<div class="tools"><button id="largeText" aria-pressed="false">Large text</button><button id="contrast" aria-pressed="false">Contrast</button></div></header>
+<div class="tools"><button id="largeText" aria-pressed="false">Large text</button><button id="contrast" aria-pressed="false">Contrast</button><button id="calmMotion" aria-pressed="false">Calm motion</button><button id="easyTap" aria-pressed="false">Easy tap</button><button id="visualAlerts" aria-pressed="false">Flash + vibrate alerts</button></div></header>
 <main id="main" tabindex="-1">
 <section class="hero"><div><p class="kicker">ASL-first housing repairs</p><h1>Sign the repair.<br><span class="hl">Keep</span> the <span class="hl2">record.</span></h1>
 <p class="lead">Record in ASL. FixTogether drafts a clear repair case you check before anything is sent — then brings the landlord’s reply back in signed form, with the original text beside it.</p>
@@ -16,7 +16,16 @@
 <label>Contact me by <select id="commMethod"><option>Text message</option><option>Email</option><option>Written note</option><option>Video relay service</option></select></label>
 <label class="check"><input type="checkbox" id="commNoCall"> Do not voice-call me — I am Deaf</label>
 <label class="check"><input type="checkbox" id="commWriting"> Please communicate in writing during the visit</label>
-<label class="check"><input type="checkbox" id="commInterpreter"> I need an ASL interpreter for the visit</label></div>
+<label class="check"><input type="checkbox" id="commInterpreter"> I need an ASL interpreter for the visit</label>
+<p class="note"><b>Arrival plan — how the repair team should reach you:</b></p>
+<label class="check"><input type="checkbox" id="commTextArrival"> Text me when you arrive — I may not hear the door</label>
+<label class="check"><input type="checkbox" id="commFlash"> Flash the lights / use a visual doorbell if there is one</label>
+<label class="check"><input type="checkbox" id="commMeet"> Meet me outside / at the entrance</label>
+<label class="check"><input type="checkbox" id="commAnimal"> A service animal lives here — please do not distract it</label>
+<label class="check"><input type="checkbox" id="commStepFree"> I need step-free access during the visit</label>
+<label class="check"><input type="checkbox" id="commExtraTime"> Please allow extra time — communication takes longer</label>
+<div class="row"><button type="button" id="showCard" class="primary">Show my card — big text for the person in front of me</button></div>
+<p class="note">The card fills your screen: “I am Deaf. Please write or text.” plus your choices above. Nothing is sent.</p></div>
 <h2 tabindex="-1">1 · Sign your repair</h2>
 <div class="grid">
 <div class="panel">
@@ -45,6 +54,8 @@
 <label>Access window<input name="access" placeholder="Weekday mornings; text me on arrival"></label>
 <label>Requested action<input name="action"></label>
 <label class="wide">Anything else the repair team must know<textarea name="notes" rows="3"></textarea></label>
+<div class="wide photoBox"><b>Photo evidence — no typing needed</b><p class="note">Add up to 4 photos of the problem. Photos stay on this device; only their file names are saved with the case, so you can share the photos yourself.</p>
+<label>Add photos <input id="photoFile" type="file" accept="image/*" multiple></label><div id="photoPreview" class="photoPreview" aria-live="polite"></div></div>
 <div class="wide evidence" id="evidence" aria-live="polite"><b>Where each field came from</b><p class="muted">Build a draft and this panel shows what was signed, what you typed, and what is still not stated. Nothing is invented to fill a gap.</p></div>
 <p id="emergencyNote" class="emergency wide" role="alert" hidden><b>Emergency?</b> Contact local emergency services first. FixTogether is a written record, not an emergency channel.</p>
 <label class="check wide"><input id="confirm" type="checkbox" required> I checked this draft. It says what I meant.</label>
@@ -62,9 +73,10 @@
 
 <section id="view-how" class="view panel" hidden><h2 tabindex="-1">How it works</h2>
 <ol><li>You sign a short repair report.</li><li>IRIS 5 <code>recognize-sign</code> returns English sentences with timing and confidence.</li><li>You edit and confirm a structured case. Unconfirmed text is never sent.</li><li>The landlord replies in English; <code>produce-sign</code> renders a signed avatar reply, always beside the original text.</li><li>Every step stays on one timeline you can export. You choose exactly what the sharing packet includes; copying it never sends it.</li><li>If the landlord goes quiet past the response target, FixTogether drafts a follow-up from the same confirmed record.</li></ol>
-<h3>Judge checklist — try it in two minutes</h3><ol><li>Run the labelled demo; one line is low-confidence and flagged, not hidden.</li><li>Check “Where each field came from”; gaps say “not stated”, never invented.</li><li>Confirm and save; open the case and toggle the sharing packet — transcript is opt-in and copying sends nothing.</li><li>Export the backup, delete the case, import it back. Invalid files are rejected whole.</li><li>Reload mid-draft: your unconfirmed draft is restored from this device only; Clear draft removes it. Consent resets for every new clip.</li><li>Keyboard-only: skip link, visible focus, large text and contrast persist after reload.</li><li>Set “How should people contact you?” once — it rides along in the landlord message; quick-pick chips fill the case by tapping, no typing needed.</li><li>Open a case: visual step tracker, one-tap replies (“that time works / does not work / text me, do not call”), visit-day card with calendar download.</li></ol>
+<h3>Judge checklist — try it in two minutes</h3><ol><li>Run the labelled demo; one line is low-confidence and flagged, not hidden.</li><li>Check “Where each field came from”; gaps say “not stated”, never invented.</li><li>Confirm and save; open the case and toggle the sharing packet — transcript is opt-in and copying sends nothing.</li><li>Export the backup, delete the case, import it back. Invalid files are rejected whole.</li><li>Reload mid-draft: your unconfirmed draft is restored from this device only; Clear draft removes it. Consent resets for every new clip.</li><li>Keyboard-only: skip link, visible focus, large text and contrast persist after reload.</li><li>Set “How should people contact you?” once — it rides along in the landlord message; quick-pick chips fill the case by tapping, no typing needed.</li><li>Tap “Show my card” for a full-screen “I am Deaf — please write or text” card with your arrival plan; turn on Flash + vibrate alerts, Calm motion, or Easy tap in the header.</li><li>Add photo evidence without typing; read the plain-language summary or have it read aloud.</li><li>Open a case: visual step tracker, one-tap replies (“that time works / does not work / text me, do not call”), visit-day card with calendar download.</li></ol>
 <p><b>Not validated with Deaf users yet.</b> That session is still needed; nothing here claims otherwise.</p>
 <p><b>Honest limits:</b> recognition can be wrong, especially names and numbers. This does not replace a qualified interpreter, and emergencies need local emergency services. Video is not stored by FixTogether; recognition sends it to Sign-Speak under their API terms.</p></section>
 </main>
+<div id="cardOverlay" class="cardOverlay" hidden role="dialog" aria-modal="true" aria-label="Show card"><div class="showCard"><p class="showBig">I am Deaf.</p><p class="showBig2">Please write or text me.</p><ul id="showCardList"></ul><button type="button" id="closeCard" class="primary">Close card</button></div></div>
 <footer><img src="logo.svg" alt="">Built for the IRIS 5 Hackathon · Sign-Speak API · Prototype — check every draft before sending.</footer>
 <script src="app.js"></script></body></html>

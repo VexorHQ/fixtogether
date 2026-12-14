@@ -33,3 +33,6 @@ Consent is per-clip (new recording/upload resets it), discard-video stops camera
 
 ## v0.6.0
 User-friendly for Deaf tenants (JarvisAI ranking applied): communication preferences saved once ("contact me by text / do not voice-call me / writing during visit / ASL interpreter") and carried into the landlord message with per-case opt-out; quick-pick chips for common problems and rooms (tap, no typing); visual 4-step case tracker; visit-day card with countdown, checklist, calendar (.ics) download and reschedule message; one-tap tenant replies; landlord-reply key details (day/time/phone) and action-needed flag extracted, never summarised by invention. Audit fixes: sentence regions are keyboard buttons, recording timer no longer spams screen readers, confirming a visit now requires a date/time.
+
+## v1.2.0
+Show-card full-screen “I am Deaf — please write or text” with arrival plan (text on arrival, flash lights/visual doorbell, meet outside, service animal, step-free, extra time), flash+vibrate visual alerts, calm motion, easy-tap targets, photo evidence (device-only, file names saved), plain-language summary + read aloud.

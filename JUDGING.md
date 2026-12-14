@@ -15,3 +15,4 @@ Honest limits: recognition can err (names/numbers), no Deaf user testing yet, ca
 - v0.5.0: per-clip consent + discard, on-device draft recovery/clear, visit datetime, honest status transitions.
 
 - v0.6.0: communication preferences, quick-pick chips, visual step tracker, visit-day card + .ics, one-tap replies, reply key-details — JarvisAI user-friendly ranking applied.
+- v1.2.0: ASL/Deaf-first access — show-card, arrival plan, flash+vibrate alerts, calm motion, easy tap, photo evidence, plain summary/read aloud (JarvisAI ranking: report without typing, tenant-controlled access plan).

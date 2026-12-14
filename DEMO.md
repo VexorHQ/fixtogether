@@ -16,3 +16,4 @@ Open the saved case: provenance per field + reply due date. Export backup, delet
 - v0.5.0 beat: reload mid-draft (restored, device-only), discard video, consent resets on a new clip.
 
 - v0.6.0 beat: set contact preferences once, tap a quick-pick chip instead of typing, open the case to show the step tracker, one-tap reply, and visit-day card with calendar download.
+- v1.2.0 beat: tap Show my card (full-screen), set arrival plan, add a photo instead of typing, open plain summary and read it aloud.
