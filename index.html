@@ -1,12 +1,12 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>FixTogether — sign the repair, keep the record</title><link rel="stylesheet" href="style.css"><link rel="manifest" href="manifest.webmanifest"><meta name="description" content="ASL-first housing repair case builder using Sign-Speak IRIS 5"></head>
+<title>FixTogether — sign the repair, keep the record</title><link rel="stylesheet" href="style.css"><link rel="icon" href="logo.svg" type="image/svg+xml"><link rel="manifest" href="manifest.webmanifest"><meta name="description" content="ASL-first housing repair case builder using Sign-Speak IRIS 5"></head>
 <body><a class="skip" href="#main">Skip to main content</a>
-<header><a class="brand" href="#"><span aria-hidden="true">⌂</span> FixTogether</a>
+<header><a class="brand" href="#"><img src="logo.svg" alt=""><span>FixTogether<small>ASL-first repairs</small></span></a>
 <nav aria-label="Main"><button data-view="new">New repair</button><button data-view="cases">My cases</button><button data-view="how">How it works</button></nav>
 <div class="tools"><button id="largeText" aria-pressed="false">Large text</button><button id="contrast" aria-pressed="false">Contrast</button></div></header>
 <main id="main" tabindex="-1">
-<section class="hero"><div><p class="kicker">ASL-first housing repairs</p><h1>Sign the repair.<br>Keep the record.</h1>
-<p>Record in ASL. FixTogether drafts a clear repair case you check before anything is sent — then brings the landlord’s reply back in signed form, with the original text beside it.</p>
+<section class="hero"><div><p class="kicker">ASL-first housing repairs</p><h1>Sign the repair.<br><span class="hl">Keep</span> the <span class="hl2">record.</span></h1>
+<p class="lead">Record in ASL. FixTogether drafts a clear repair case you check before anything is sent — then brings the landlord’s reply back in signed form, with the original text beside it.</p>
 <p id="apiStatus" role="status">Checking Sign-Speak API…</p></div>
 <div class="caseCard" aria-label="Example case"><b>Kitchen ceiling leak</b><span class="pill urgent">Urgent</span><dl><dt>Since</dt><dd>Tuesday, getting worse</dd><dt>Ask</dt><dd>Repair appointment</dd><dt>Status</dt><dd>Visit confirmed</dd></dl></div></section>
 
@@ -36,7 +36,7 @@
 <h2>2 · Check the case before it exists</h2>
 <form id="caseForm" class="panel grid2">
 <div class="wide"><b>Quick pick — tap instead of typing</b><div class="chips" role="group" aria-label="Common problems">
-<button type="button" class="chip" data-issue="Water leaking">💧 Water leaking</button><button type="button" class="chip" data-issue="No heat">🥶 No heat</button><button type="button" class="chip" data-issue="No water">🚰 No water</button><button type="button" class="chip" data-issue="Toilet blocked">🚽 Toilet blocked</button><button type="button" class="chip" data-issue="Lock or door broken">🔒 Lock / door</button><button type="button" class="chip" data-issue="Electricity problem">💡 Electricity</button></div>
+<button type="button" class="chip" data-issue="Water leaking"><svg viewBox="0 0 24 24" fill="none" stroke="#155EEF" stroke-width="2.2" stroke-linecap="round"><path d="M12 3c3.5 4.2 6 7.6 6 11a6 6 0 1 1-12 0c0-3.4 2.5-6.8 6-11z"/></svg> Water leaking</button><button type="button" class="chip" data-issue="No heat"><svg viewBox="0 0 24 24" fill="none" stroke="#087E8B" stroke-width="2.2" stroke-linecap="round"><path d="M12 2v20M4 6l16 12M20 6L4 18"/></svg> No heat</button><button type="button" class="chip" data-issue="No water"><svg viewBox="0 0 24 24" fill="none" stroke="#155EEF" stroke-width="2.2" stroke-linecap="round"><path d="M5 21v-6a5 5 0 0 1 5-5h4"/><path d="M14 6h6M17 3v6M8 21h6"/></svg> No water</button><button type="button" class="chip" data-issue="Toilet blocked"><svg viewBox="0 0 24 24" fill="none" stroke="#7C4DBE" stroke-width="2.2" stroke-linecap="round"><path d="M5 4h9v6H5zM5 10c0 5 3 7 7 7h7M9 21h7"/></svg> Toilet blocked</button><button type="button" class="chip" data-issue="Lock or door broken"><svg viewBox="0 0 24 24" fill="none" stroke="#B95D12" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg> Lock / door</button><button type="button" class="chip" data-issue="Electricity problem"><svg viewBox="0 0 24 24" fill="none" stroke="#D99A06" stroke-width="2.2" stroke-linecap="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 1 3.5 10.9c-.7.5-1 1.2-1 2.1h-5c0-.9-.3-1.6-1-2.1A6 6 0 0 1 12 3z"/></svg> Electricity</button></div>
 <div class="chips" role="group" aria-label="Rooms">
 <button type="button" class="chip" data-location="Kitchen">Kitchen</button><button type="button" class="chip" data-location="Bathroom">Bathroom</button><button type="button" class="chip" data-location="Bedroom">Bedroom</button><button type="button" class="chip" data-location="Living room">Living room</button><button type="button" class="chip" data-location="Hallway">Hallway</button></div></div>
 <label>Issue<input name="issue" required></label><label>Location<input name="location"></label>
@@ -66,5 +66,5 @@
 <p><b>Not validated with Deaf users yet.</b> That session is still needed; nothing here claims otherwise.</p>
 <p><b>Honest limits:</b> recognition can be wrong, especially names and numbers. This does not replace a qualified interpreter, and emergencies need local emergency services. Video is not stored by FixTogether; recognition sends it to Sign-Speak under their API terms.</p></section>
 </main>
-<footer>Built for the IRIS 5 Hackathon · Sign-Speak API · Prototype — check every draft before sending.</footer>
+<footer><img src="logo.svg" alt="">Built for the IRIS 5 Hackathon · Sign-Speak API · Prototype — check every draft before sending.</footer>
 <script src="app.js"></script></body></html>

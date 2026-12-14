@@ -1,1 +1,17 @@
-{"name":"FixTogether","short_name":"FixTogether","start_url":".","display":"standalone","background_color":"#f7f4ec","theme_color":"#17624a","description":"ASL-first housing repair case builder"}
+{
+ "name": "FixTogether",
+ "short_name": "FixTogether",
+ "start_url": ".",
+ "display": "standalone",
+ "background_color": "#F5F7FB",
+ "theme_color": "#155EEF",
+ "description": "ASL-first housing repair case builder",
+ "icons": [
+  {
+   "src": "logo.svg",
+   "sizes": "any",
+   "type": "image/svg+xml",
+   "purpose": "any"
+  }
+ ]
+}
