@@ -5,5 +5,5 @@
   "start": "node server.js",
   "test": "node test/smoke.js && node test/proxy-mock.js && node test/ui-logic.js"
  },
- "version": "2.8.0"
+ "version": "2.9.0"
 }

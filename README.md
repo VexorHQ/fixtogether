@@ -78,3 +78,6 @@ Slim button hierarchy (Junes: buttons were still all large): base 40px, primary 
 
 ## v2.8.0
 Camera/head frame restored large (340px desktop, 320px mobile — never slimmed); the three step pills (1 Sign / 2 Contact / 3 Check & save) slimmed to 34px with 22px number badges. Easy tap enlarges pills again.
+
+## v2.9.0
+Measured mobile proportion audit (390px, every element): step-pill container 52→33px, tab bar 75→~54px, header 66→~48px, checkbox 42→20px, file inputs 58-62→44px, chips 40→36px, inputs 44→40px, panel padding 16→14px, base font 16.5→15px on phones. One scale: camera frame large 320-340px, primary 44-48px, base button 38-40px, secondary/chip 36px, pill/tool 32-34px. Easy tap restores large targets.
