@@ -527,3 +527,24 @@ body.contrast .showBig2{background:none;color:#000}
 .frame+.row #timer{grid-column:1/-1;text-align:center;font-weight:700}
 .frame+.row #timer:not(:empty){margin-top:2px}
 .frame+.row button{height:56px;padding:8px 6px;font-size:15.5px;white-space:nowrap}
+
+/* v2.3 proportion: equal columns, slim controls below camera frame (frame untouched) */
+.steps{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.steps li{padding:7px 8px;justify-content:center}
+.steps li button{display:flex;align-items:center;gap:6px;white-space:nowrap;font-size:14.5px}
+.hero .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hero .heroCta{width:100%;min-height:50px;padding:10px 8px;justify-content:center}
+.frame+.row button{height:48px;min-height:48px}
+#view-new .panel label{margin:10px 0 0}
+#file{padding:8px 10px;min-height:44px}
+#model{min-height:44px;padding:8px 10px}
+label.check:has(#consent){padding:10px 12px;margin-top:10px}
+.row:has(#recognize){display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+#recognize{grid-column:1/-1;min-height:50px}
+#demoBtn,#discardVideo{width:100%;min-height:44px;padding:8px 6px}
+@media(max-width:380px){.steps li button{font-size:13px;gap:4px}.steps li b{width:22px;height:22px}}
+.heroCtas{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.heroCtas .heroCta{width:100%}
+.steps li{padding:7px 4px;min-width:0}
+.steps li button{font-size:13.5px;gap:5px;min-width:0}
+.steps li b{flex:none}
