@@ -579,3 +579,53 @@ body[data-step="1"] .steps li:nth-child(1),body[data-step="2"] .steps li:nth-chi
 .tabbar button[data-view="new"]{flex:1.25}
 .tabbar button:not([data-view="new"]){flex:.92}
 @media(max-width:560px){.shareRow{grid-template-columns:1.8fr .65fr .8fr .8fr}.backupRow{grid-template-columns:1.3fr .9fr}.backupRow #clearSaved{grid-column:1/-1;min-height:44px}}
+
+/* v2.6 hierarchy continued (JarvisAI #1): primary large, secondary slim — columns are NOT equalised.
+   Same-type tap targets (chips, packet checkboxes, one-tap replies) stay even on purpose. */
+.grid{grid-template-columns:1.45fr .95fr}
+.grid2{grid-template-columns:1.5fr 1fr}
+#structure{width:100%;min-height:58px;font-size:17px}
+.stepNav{display:grid;grid-template-columns:.72fr 1.55fr;gap:10px}
+.stepNav .ghostBtn{min-height:46px;font-size:14.5px;align-self:center}
+.stepNav .primary{min-height:58px;font-size:17px}
+#caseForm>button.primary{min-height:60px;font-size:17.5px}
+#caseForm>.ghostBtn,#clearDraft{min-height:44px;font-size:14px;align-self:center}
+#search{flex:2.1 1 220px;min-height:54px;font-size:16px}
+#filter{flex:.85 1 130px;min-height:46px;font-size:14.5px;align-self:center}
+.commPrefs .row .primary{width:100%;min-height:58px;font-size:16.5px}
+.saveConfirm .row{display:grid;grid-template-columns:1.6fr .85fr;gap:10px}
+.saveConfirm #viewSaved{min-height:56px}
+.saveConfirm #copyRef{min-height:44px;font-size:14px;align-self:center}
+.plainBox .row{display:grid;grid-template-columns:1.55fr .8fr;gap:10px}
+.plainBox #readAloud{min-height:54px}
+.plainBox #stopRead{min-height:44px;font-size:14px;align-self:center}
+#signReply,#confirmVisit{min-height:56px;font-size:16px;font-weight:800}
+#doneCase,#reopenCase,#exportCase,#printCase,#deleteCase{min-height:44px;font-size:14px;padding:8px 14px}
+#deleteCase{color:#b91c1c;border-color:rgba(185,28,28,.45)}
+.nextStrip{display:grid;grid-template-columns:auto 1fr auto;gap:8px 14px;align-items:center;margin:14px 0;padding:14px 16px;border-radius:18px;background:linear-gradient(120deg,rgba(21,94,239,.14),rgba(8,126,139,.16));border:1.5px solid rgba(8,126,139,.45);backdrop-filter:blur(10px)}
+.nextWho{font-weight:800;color:#fff;background:linear-gradient(135deg,#155EEF,#087E8B);border-radius:99px;padding:7px 14px;white-space:nowrap}
+.nextWhat{font-size:15.5px;line-height:1.45}
+.nextBy{font-weight:700;color:#0f766e;text-align:right;font-size:14px}
+body.contrast .nextStrip{background:#fff;backdrop-filter:none;border-color:#000}
+body.contrast .nextWho{background:#000}
+@media(max-width:820px){.grid,.grid2{grid-template-columns:1fr}.nextStrip{grid-template-columns:auto 1fr}.nextBy{grid-column:1/-1;text-align:left}}
+
+/* v2.6 audit fixes: measured tall/wrapping buttons — Save full-width dominant, slim pair above it */
+#caseForm{grid-template-columns:1.45fr .95fr}
+#caseForm>.ghostBtn{order:1}
+#clearDraft{order:2}
+#caseForm>button.primary{order:3;grid-column:1/-1;min-height:62px}
+#saveMsg{order:4}#saveConfirm{order:5}#draftMsg{order:6}
+.stepNav button{display:flex;align-items:center;justify-content:center;gap:6px;padding:8px 6px}
+.stepNav .ghostBtn{min-height:48px}
+.stepNav .primary{min-height:58px;padding:10px 8px}
+.shareRow button{padding:8px 4px}
+#shareMsg{font-size:15.5px}
+.plainBox button{padding:8px 6px;font-size:15.5px}
+@media(max-width:560px){.shareRow{grid-template-columns:2.05fr .62fr .78fr .78fr}}
+.shareRow button{display:flex;align-items:center;justify-content:center;gap:6px}
+#shareMsg{min-height:56px}
+#shareMsg{padding:10px 8px;font-size:15.5px;white-space:nowrap}
+.shareRow button:not(#shareMsg){font-size:13.5px;padding:8px 2px;white-space:nowrap}
+@media(max-width:560px){.shareRow{grid-template-columns:1.95fr .58fr .9fr .74fr}}
+.shareRow #shareMsg{font-size:15px}
