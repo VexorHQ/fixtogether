@@ -45,3 +45,6 @@ Full visual audit (20 screenshots, mobile+desktop, all views/modes): opaque head
 
 ## v1.5.0
 Visual-bug audit round (JarvisAI ranking + 14 screenshots mobile/desktop, all views): hero now has Start signing / Show my card CTAs on the first screen, accessibility toolbar fully visible (no cut-off pills), steps fit without sideways scroll, quick-pick chips in an even 2-column grid, highlight no longer clips the descender, decorative blob no longer overlaps the API status, case detail scrolls into view when opened, stepper is an even 2×2 grid on phones, scroll margins clear the sticky header.
+
+## v1.6.0
+Compact app screens: mobile hero shortened with CTAs first, accessibility toolbar folded behind an Access button, Sign and Check are separate step screens (tapping Build case draft moves to Check), sign panel before contact preferences, attached bottom tab bar, navbar right on desktop and brand centred on mobile.
