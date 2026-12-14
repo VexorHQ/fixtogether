@@ -36,3 +36,6 @@ User-friendly for Deaf tenants (JarvisAI ranking applied): communication prefere
 
 ## v1.2.0
 Show-card full-screen “I am Deaf — please write or text” with arrival plan (text on arrival, flash lights/visual doorbell, meet outside, service animal, step-free, extra time), flash+vibrate visual alerts, calm motion, easy-tap targets, photo evidence (device-only, file names saved), plain-language summary + read aloud.
+
+## v1.3.0
+Mobile app shell: bottom tab bar (New / My cases / Show card / How) with icons, safe-area padding, compact hero on phones, installable PWA prompt, view transitions.
