@@ -84,3 +84,6 @@ Measured mobile proportion audit (390px, every element): step-pill container 52â
 
 ## v3.0.0
 JarvisAI proportion scale applied: camera frame stays large (330px mobile / 340px desktop, never slimmed), step pills visually slim (28px, 20px number badges), chips 34px, primary 46px dominant over secondary 38px, hero/status/heading sizes reduced. Visual REC badge inside the frame while recording (calm-motion respected) and Retake / discard labelling (JarvisAI Deaf UX: review and retake before sending, visual recording state). Inputs use 16px text to prevent iOS focus zoom. Easy tap restores large targets. Icons SVG only, no emoji.
+
+## v3.0.1
+Full E2E audit (50 checks, fake camera): fixed CSP blocking photo-evidence blob previews on the local server, explicit "low confidence" wording on flagged lines, review/retake + consent hint after recording, visible message when a non-video or oversized file is rejected.
