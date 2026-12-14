@@ -452,3 +452,5 @@ body[data-view="cases"] .hero,body[data-view="how"] .hero{display:none}
  .steps li button{padding:6px 9px 6px 6px;font-size:13.5px;gap:6px;white-space:nowrap}
  .brand{left:40%}
 }
+.ic{width:17px;height:17px;vertical-align:-3px;flex:0 0 auto}
+button .ic,span .ic{margin-right:2px}
