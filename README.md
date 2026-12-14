@@ -63,3 +63,7 @@ Show card redesigned modern: glass card, logo header, ear-off SVG badge (no emoj
 
 ## v2.2.0
 Camera controls below the frame are two equal full-width columns matching the frame width; camera frame size unchanged.
+
+- v2.4: device share sheet for the sharing packet (copy fallback) and Clear saved information (cases + draft + preferences) in My cases backup.
+
+- v2.5: hierarchy proportions — primary actions larger, secondary slim, columns not equalised.

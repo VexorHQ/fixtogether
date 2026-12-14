@@ -527,3 +527,55 @@ body.contrast .showBig2{background:none;color:#000}
 .frame+.row #timer{grid-column:1/-1;text-align:center;font-weight:700}
 .frame+.row #timer:not(:empty){margin-top:2px}
 .frame+.row button{height:56px;padding:8px 6px;font-size:15.5px;white-space:nowrap}
+
+/* v2.3 proportion: equal columns, slim controls below camera frame (frame untouched) */
+.steps{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.steps li{padding:7px 8px;justify-content:center}
+.steps li button{display:flex;align-items:center;gap:6px;white-space:nowrap;font-size:14.5px}
+.hero .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hero .heroCta{width:100%;min-height:50px;padding:10px 8px;justify-content:center}
+.frame+.row button{height:48px;min-height:48px}
+#view-new .panel label{margin:10px 0 0}
+#file{padding:8px 10px;min-height:44px}
+#model{min-height:44px;padding:8px 10px}
+label.check:has(#consent){padding:10px 12px;margin-top:10px}
+.row:has(#recognize){display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+#recognize{grid-column:1/-1;min-height:50px}
+#demoBtn,#discardVideo{width:100%;min-height:44px;padding:8px 6px}
+@media(max-width:380px){.steps li button{font-size:13px;gap:4px}.steps li b{width:22px;height:22px}}
+.heroCtas{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.heroCtas .heroCta{width:100%}
+.steps li{padding:7px 4px;min-width:0}
+.steps li button{font-size:13.5px;gap:5px;min-width:0}
+.steps li b{flex:none}
+
+/* v2.4 share + privacy: primary action wider, secondary slim */
+.shareRow{display:grid;grid-template-columns:1.6fr .8fr .9fr .9fr;gap:8px}
+.shareRow button{min-height:48px;padding:8px 6px;justify-content:center}
+.backupRow{display:grid;grid-template-columns:1.2fr 1fr 1.2fr;gap:8px;align-items:stretch}
+.backupRow button,.backupRow .importLabel{min-height:48px;display:flex;align-items:center;justify-content:center;text-align:center}
+.dangerBtn{color:#b91c1c;border-color:rgba(185,28,28,.45)}
+@media(max-width:560px){.shareRow{grid-template-columns:1.5fr .75fr .9fr .9fr}.shareRow button{font-size:14px}.backupRow{grid-template-columns:1fr 1fr}.backupRow #clearSaved{grid-column:1/-1}}
+
+/* v2.5 hierarchy proportions: primary large, secondary slim — never equalised */
+.heroCtas{grid-template-columns:1.55fr 1fr}
+.heroCtas .heroCta:first-child{min-height:56px;font-size:16.5px}
+.heroCtas .heroCta:last-child{min-height:48px;font-size:14.5px;align-self:center}
+.steps{grid-template-columns:.95fr 1.05fr 1.35fr}
+body[data-step="1"] .steps li:nth-child(1),body[data-step="2"] .steps li:nth-child(2),body[data-step="3"] .steps li:nth-child(3){transform:scale(1.03)}
+.frame+.row{grid-template-columns:1.45fr 1fr}
+.frame+.row #camBtn{height:54px;min-height:54px;font-size:16px}
+.frame+.row #recBtn{height:46px;min-height:46px;font-size:14.5px;align-self:center}
+.row:has(#recognize){grid-template-columns:1.35fr 1fr}
+#recognize{min-height:56px;font-size:16.5px}
+#demoBtn{min-height:44px;font-size:14px}
+#discardVideo{min-height:44px;font-size:14px;align-self:center}
+.shareRow{grid-template-columns:1.9fr .7fr .85fr .85fr}
+.shareRow #shareMsg{min-height:54px;font-size:16px}
+.shareRow button:not(#shareMsg){min-height:44px;font-size:14px;align-self:center}
+.backupRow{grid-template-columns:1.35fr .95fr 1.1fr}
+.backupRow #exportAll{min-height:54px}
+.backupRow .importLabel,.backupRow #clearSaved{min-height:46px;font-size:14px;align-self:center}
+.tabbar button[data-view="new"]{flex:1.25}
+.tabbar button:not([data-view="new"]){flex:.92}
+@media(max-width:560px){.shareRow{grid-template-columns:1.8fr .65fr .8fr .8fr}.backupRow{grid-template-columns:1.3fr .9fr}.backupRow #clearSaved{grid-column:1/-1;min-height:44px}}
