@@ -1,0 +1,54 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FixTogether — sign the repair, keep the record</title><link rel="stylesheet" href="style.css"><link rel="manifest" href="manifest.webmanifest"><meta name="description" content="ASL-first housing repair case builder using Sign-Speak IRIS 5"></head>
+<body><a class="skip" href="#main">Skip to main content</a>
+<header><a class="brand" href="#"><span aria-hidden="true">⌂</span> FixTogether</a>
+<nav aria-label="Main"><button data-view="new">New repair</button><button data-view="cases">My cases</button><button data-view="how">How it works</button></nav>
+<div class="tools"><button id="largeText" aria-pressed="false">Large text</button><button id="contrast" aria-pressed="false">Contrast</button></div></header>
+<main id="main" tabindex="-1">
+<section class="hero"><div><p class="kicker">ASL-first housing repairs</p><h1>Sign the repair.<br>Keep the record.</h1>
+<p>Record in ASL. FixTogether drafts a clear repair case you check before anything is sent — then brings the landlord’s reply back in signed form, with the original text beside it.</p>
+<p id="apiStatus" role="status">Checking Sign-Speak API…</p></div>
+<div class="caseCard" aria-label="Example case"><b>Kitchen ceiling leak</b><span class="pill urgent">Urgent</span><dl><dt>Since</dt><dd>Tuesday, getting worse</dd><dt>Ask</dt><dd>Repair appointment</dd><dt>Status</dt><dd>Visit confirmed</dd></dl></div></section>
+
+<section id="view-new" class="view">
+<h2>1 · Sign your repair</h2>
+<div class="grid">
+<div class="panel">
+<div class="frame"><video id="preview" autoplay muted playsinline aria-label="Camera preview"></video><div class="guide" aria-hidden="true"></div><p id="camMsg">Camera off. Frame head, torso and both hands, landscape if you can. Sign at your normal speed.</p></div>
+<div class="row"><button id="camBtn">Turn camera on</button><button id="recBtn" disabled>● Record</button><span id="timer" aria-live="polite"></span></div>
+<label>Or upload a signing video <input id="file" type="file" accept="video/*"></label>
+<label>IRIS 5 model <select id="model"><option value="iris.5.glance">Glance — balanced</option><option value="iris.5.glimpse">Glimpse — fastest</option><option value="iris.5.view">View — more accurate</option><option value="iris.5.gaze">Gaze — most accurate</option></select></label>
+<label class="check"><input id="consent" type="checkbox"> I consent to this video being sent to Sign-Speak for recognition. Do not keep my video after recognition.</label>
+<div class="row"><button id="recognize" class="primary" disabled>Recognize with IRIS 5</button><button id="demoBtn">Try labelled demo</button></div>
+<p class="note">Demo uses a sample transcript, not recognition. Nothing is sent to a landlord from this prototype without your confirmation.</p>
+</div>
+<div class="panel"><h3>Recognized English</h3><div id="regions" aria-live="polite"><p class="muted">Your sentences will appear here with timing and confidence. Low-confidence lines are flagged, never silently “fixed”.</p></div>
+<label>Full transcript (editable)<textarea id="transcript" rows="5" placeholder="Recognized text appears here. You can correct it."></textarea></label>
+<button type="button" id="structure">Build case draft</button></div>
+</div>
+
+<h2>2 · Check the case before it exists</h2>
+<form id="caseForm" class="panel grid2">
+<label>Issue<input name="issue" required></label><label>Location<input name="location"></label>
+<label>Since / how it changed<input name="since"></label>
+<label>Urgency<select name="urgency"><option>Routine</option><option>Soon</option><option>Urgent</option><option>Emergency — call local emergency services first</option></select></label>
+<label>Access window<input name="access" placeholder="Weekday mornings; text me on arrival"></label>
+<label>Requested action<input name="action"></label>
+<label class="wide">Anything else the repair team must know<textarea name="notes" rows="3"></textarea></label>
+<label class="check wide"><input id="confirm" type="checkbox" required> I checked this draft. It says what I meant.</label>
+<button class="primary">Save confirmed case</button><p id="saveMsg" role="status"></p>
+</form>
+</section>
+
+<section id="view-cases" class="view" hidden><h2>My cases</h2>
+<div class="row"><input id="search" type="search" placeholder="Search issue or location" aria-label="Search cases">
+<select id="filter" aria-label="Filter status"><option value="">All statuses</option><option>Open</option><option>Replied</option><option>Visit confirmed</option><option>Done</option></select></div>
+<div id="caseList"></div>
+<div id="caseDetail" class="panel" hidden></div></section>
+
+<section id="view-how" class="view panel" hidden><h2>How it works</h2>
+<ol><li>You sign a short repair report.</li><li>IRIS 5 <code>recognize-sign</code> returns English sentences with timing and confidence.</li><li>You edit and confirm a structured case. Unconfirmed text is never sent.</li><li>The landlord replies in English; <code>produce-sign</code> renders a signed avatar reply, always beside the original text.</li><li>Every step stays on one timeline you can export.</li></ol>
+<p><b>Honest limits:</b> recognition can be wrong, especially names and numbers. This does not replace a qualified interpreter, and emergencies need local emergency services. Video is not stored by FixTogether; recognition sends it to Sign-Speak under their API terms.</p></section>
+</main>
+<footer>Built for the IRIS 5 Hackathon · Sign-Speak API · Prototype — check every draft before sending.</footer>
+<script src="app.js"></script></body></html>
