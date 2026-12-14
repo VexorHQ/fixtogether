@@ -54,3 +54,6 @@ App screens, minimal scroll (JarvisAI ranking): New is a 3-step flow — 1 Sign,
 
 ## v1.9.0
 Visual audit fixes (mobile screenshots, all views, before upload): step pills fit without clipping, quick-pick chips in a visible 2-column grid (all SVG icons, no emoji), bottom tab bar attached full-width instead of floating, compact hero, camera guide behind the message, SVG icons on every Access tool. Urgent/Emergency now shows clear next steps (JarvisAI ranking: hazard escalation).
+
+## v2.0.0
+Submission loop closed (JarvisAI ranking): saving shows a confirmation card with case reference, status, urgency-based next step and chosen reply method, plus View/Copy actions. Every step has a Watch this step in ASL button (signed instructions via produce-sign beside written text; honest demo fallback). How view gains a 2-minute judge demo path. Icons remain SVG only, no emoji. Visual audit found and fixed: mobile Contact step was blank (stale CSS hid commPrefs on step 2), ASL step buttons duplicated across steps and floated above the step pills.
