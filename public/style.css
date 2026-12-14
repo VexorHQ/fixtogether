@@ -123,3 +123,16 @@ h2::before{content:"";width:12px;height:34px;border-radius:99px;background:linea
 label{color:var(--ink)}
 .muted,.note{color:#43597A}
 @media(prefers-reduced-motion:reduce){.hero::after{animation:none}}
+
+/* bright names + key elements */
+.brand{font-size:25px;background:linear-gradient(92deg,#0B4FD6,#07808D 60%,#E4572E);-webkit-background-clip:text;background-clip:text;color:transparent}
+.brand small{color:#E4572E;-webkit-text-fill-color:#E4572E}
+.kicker{background:#D8F3F5;color:#04606B}
+h2{color:#0E2A52}
+.steps li{color:#0E2A52}
+.caseCard b{color:#FFD97A}
+.pill{background:#FF5C38}
+#apiStatus{border-color:#9FC2FF;background:#EEF4FF;color:#0E2A52}
+.chip{color:#0E2A52}
+.primary{box-shadow:0 12px 26px rgba(21,94,239,.45)}
+nav button[aria-current="page"]{background:linear-gradient(135deg,#155EEF,#087E8B)}
