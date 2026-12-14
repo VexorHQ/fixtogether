@@ -11,11 +11,17 @@
 <div class="caseCard" aria-label="Example case"><b>Kitchen ceiling leak</b><span class="pill urgent">Urgent</span><dl><dt>Since</dt><dd>Tuesday, getting worse</dd><dt>Ask</dt><dd>Repair appointment</dd><dt>Status</dt><dd>Visit confirmed</dd></dl></div></section>
 
 <section id="view-new" class="view">
+<ol class="steps" aria-label="Three steps"><li><b>1</b> Sign</li><li><b>2</b> Check</li><li><b>3</b> Save &amp; share</li></ol>
+<div class="panel commPrefs"><h2>How should people contact you?</h2><p class="note">Saved on this device. Added to your landlord message so you do not have to explain it every time. You can turn it off per case.</p>
+<label>Contact me by <select id="commMethod"><option>Text message</option><option>Email</option><option>Written note</option><option>Video relay service</option></select></label>
+<label class="check"><input type="checkbox" id="commNoCall"> Do not voice-call me — I am Deaf</label>
+<label class="check"><input type="checkbox" id="commWriting"> Please communicate in writing during the visit</label>
+<label class="check"><input type="checkbox" id="commInterpreter"> I need an ASL interpreter for the visit</label></div>
 <h2 tabindex="-1">1 · Sign your repair</h2>
 <div class="grid">
 <div class="panel">
 <div class="frame"><video id="preview" autoplay muted playsinline aria-label="Camera preview"></video><div class="guide" aria-hidden="true"></div><p id="camMsg">Camera off. Frame head, torso and both hands, landscape if you can. Sign at your normal speed.</p></div>
-<div class="row"><button id="camBtn">Turn camera on</button><button id="recBtn" disabled>● Record</button><span id="timer" aria-live="polite"></span></div>
+<div class="row"><button id="camBtn">Turn camera on</button><button id="recBtn" disabled>● Record</button><span id="timer" aria-label="Recording time"></span></div>
 <label>Or upload a signing video <input id="file" type="file" accept="video/*"></label>
 <label>IRIS 5 model <select id="model"><option value="iris.5.glance">Glance — balanced</option><option value="iris.5.glimpse">Glimpse — fastest</option><option value="iris.5.view">View — more accurate</option><option value="iris.5.gaze">Gaze — most accurate</option></select></label>
 <label class="check"><input id="consent" type="checkbox"> I consent to this video being sent to Sign-Speak for recognition. Do not keep my video after recognition.</label>
@@ -29,6 +35,10 @@
 
 <h2>2 · Check the case before it exists</h2>
 <form id="caseForm" class="panel grid2">
+<div class="wide"><b>Quick pick — tap instead of typing</b><div class="chips" role="group" aria-label="Common problems">
+<button type="button" class="chip" data-issue="Water leaking">💧 Water leaking</button><button type="button" class="chip" data-issue="No heat">🥶 No heat</button><button type="button" class="chip" data-issue="No water">🚰 No water</button><button type="button" class="chip" data-issue="Toilet blocked">🚽 Toilet blocked</button><button type="button" class="chip" data-issue="Lock or door broken">🔒 Lock / door</button><button type="button" class="chip" data-issue="Electricity problem">💡 Electricity</button></div>
+<div class="chips" role="group" aria-label="Rooms">
+<button type="button" class="chip" data-location="Kitchen">Kitchen</button><button type="button" class="chip" data-location="Bathroom">Bathroom</button><button type="button" class="chip" data-location="Bedroom">Bedroom</button><button type="button" class="chip" data-location="Living room">Living room</button><button type="button" class="chip" data-location="Hallway">Hallway</button></div></div>
 <label>Issue<input name="issue" required></label><label>Location<input name="location"></label>
 <label>Since / how it changed<input name="since"></label>
 <label>Urgency<select name="urgency"><option>Routine</option><option>Soon</option><option>Urgent</option><option>Emergency — call local emergency services first</option></select></label>
@@ -52,7 +62,7 @@
 
 <section id="view-how" class="view panel" hidden><h2 tabindex="-1">How it works</h2>
 <ol><li>You sign a short repair report.</li><li>IRIS 5 <code>recognize-sign</code> returns English sentences with timing and confidence.</li><li>You edit and confirm a structured case. Unconfirmed text is never sent.</li><li>The landlord replies in English; <code>produce-sign</code> renders a signed avatar reply, always beside the original text.</li><li>Every step stays on one timeline you can export. You choose exactly what the sharing packet includes; copying it never sends it.</li><li>If the landlord goes quiet past the response target, FixTogether drafts a follow-up from the same confirmed record.</li></ol>
-<h3>Judge checklist — try it in two minutes</h3><ol><li>Run the labelled demo; one line is low-confidence and flagged, not hidden.</li><li>Check “Where each field came from”; gaps say “not stated”, never invented.</li><li>Confirm and save; open the case and toggle the sharing packet — transcript is opt-in and copying sends nothing.</li><li>Export the backup, delete the case, import it back. Invalid files are rejected whole.</li><li>Reload mid-draft: your unconfirmed draft is restored from this device only; Clear draft removes it. Consent resets for every new clip.</li><li>Keyboard-only: skip link, visible focus, large text and contrast persist after reload.</li></ol>
+<h3>Judge checklist — try it in two minutes</h3><ol><li>Run the labelled demo; one line is low-confidence and flagged, not hidden.</li><li>Check “Where each field came from”; gaps say “not stated”, never invented.</li><li>Confirm and save; open the case and toggle the sharing packet — transcript is opt-in and copying sends nothing.</li><li>Export the backup, delete the case, import it back. Invalid files are rejected whole.</li><li>Reload mid-draft: your unconfirmed draft is restored from this device only; Clear draft removes it. Consent resets for every new clip.</li><li>Keyboard-only: skip link, visible focus, large text and contrast persist after reload.</li><li>Set “How should people contact you?” once — it rides along in the landlord message; quick-pick chips fill the case by tapping, no typing needed.</li><li>Open a case: visual step tracker, one-tap replies (“that time works / does not work / text me, do not call”), visit-day card with calendar download.</li></ol>
 <p><b>Not validated with Deaf users yet.</b> That session is still needed; nothing here claims otherwise.</p>
 <p><b>Honest limits:</b> recognition can be wrong, especially names and numbers. This does not replace a qualified interpreter, and emergencies need local emergency services. Video is not stored by FixTogether; recognition sends it to Sign-Speak under their API terms.</p></section>
 </main>

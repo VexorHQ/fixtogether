@@ -14,3 +14,5 @@ Show the provenance panel after the demo transcript, edit one field (badge flips
 Open the saved case: provenance per field + reply due date. Export backup, delete, import back; show an invalid file rejected whole. Toggle large text, reload — it persists.
 
 - v0.5.0 beat: reload mid-draft (restored, device-only), discard video, consent resets on a new clip.
+
+- v0.6.0 beat: set contact preferences once, tap a quick-pick chip instead of typing, open the case to show the step tracker, one-tap reply, and visit-day card with calendar download.

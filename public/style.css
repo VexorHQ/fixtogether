@@ -34,3 +34,11 @@ nav button[aria-current="page"]{background:var(--green);color:#fff;font-weight:7
 @media print{#view-cases .backup,#search,#filter{display:none}}
 
 @media print{#caseList,.packet,#landlordMsg{display:none}}
+
+.steps{display:flex;gap:10px;list-style:none;padding:0;flex-wrap:wrap}.steps li{background:var(--card);border:2px solid var(--line);border-radius:99px;padding:8px 16px;font-weight:700}.steps b{background:var(--green);color:#fff;border-radius:50%;padding:2px 9px;margin-right:6px}
+.commPrefs{margin:18px 0}.chips{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.chip{border-radius:99px;padding:12px 18px;font-weight:700;min-height:48px}.chip:hover{background:#eef5ef}
+.stepper{display:flex;gap:6px;list-style:none;padding:0;flex-wrap:wrap}.stepper li{flex:1;min-width:120px;text-align:center;border:2px solid var(--line);border-radius:12px;padding:10px 6px;background:#fff;color:#555;font-weight:700}.stepper li.done{background:#eef5ef;color:var(--green);border-color:var(--green)}.stepper li.now{background:var(--green);color:#fff;border-color:var(--green)}
+.visitCard{border:3px solid var(--green);background:#eef5ef;border-radius:14px;padding:16px;margin:14px 0;font-size:1.05em}
+.regionBtn{display:block;width:100%;text-align:left;font:inherit;cursor:pointer}
+.replyBtns button{min-height:48px;font-weight:700}
+button{min-height:44px}
