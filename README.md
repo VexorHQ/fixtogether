@@ -81,3 +81,6 @@ Camera/head frame restored large (340px desktop, 320px mobile — never slimmed)
 
 ## v2.9.0
 Measured mobile proportion audit (390px, every element): step-pill container 52→33px, tab bar 75→~54px, header 66→~48px, checkbox 42→20px, file inputs 58-62→44px, chips 40→36px, inputs 44→40px, panel padding 16→14px, base font 16.5→15px on phones. One scale: camera frame large 320-340px, primary 44-48px, base button 38-40px, secondary/chip 36px, pill/tool 32-34px. Easy tap restores large targets.
+
+## v3.0.0
+JarvisAI proportion scale applied: camera frame stays large (330px mobile / 340px desktop, never slimmed), step pills visually slim (28px, 20px number badges), chips 34px, primary 46px dominant over secondary 38px, hero/status/heading sizes reduced. Visual REC badge inside the frame while recording (calm-motion respected) and Retake / discard labelling (JarvisAI Deaf UX: review and retake before sending, visual recording state). Inputs use 16px text to prevent iOS focus zoom. Easy tap restores large targets. Icons SVG only, no emoji.

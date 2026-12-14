@@ -19,7 +19,7 @@ function mergeCases(existing,incoming){
 }
 const cases=()=>{try{const a=JSON.parse(localStorage.getItem('fixtogether-cases')||'[]');return Array.isArray(a)?a.map(sanitizeCase).filter(Boolean):[]}catch{return[]}};
 const saveCases=c=>{try{localStorage.setItem('fixtogether-cases',JSON.stringify(c));return true}catch{return false}};
-fetch('api/health').then(r=>r.json()).then(h=>$('#apiStatus').textContent=h.apiConfigured?'Sign-Speak API connected on server.':'Demo mode: Sign-Speak API key not configured yet (access opens Dec 16). Real integration is wired server-side.').catch(()=>$('#apiStatus').textContent='Static demo hosting: labelled demo works here. Live IRIS 5 needs the server deployment with the entrant key (API opens Dec 16).');
+fetch('api/health').then(r=>r.json()).then(h=>$('#apiStatus').textContent=h.apiConfigured?'Sign-Speak API connected on server.':'Demo mode — live IRIS 5 opens Dec 16.').catch(()=>$('#apiStatus').textContent='Demo mode — live IRIS 5 opens Dec 16.');
 function showView(name){$$('.view').forEach(v=>v.hidden=true);const v=$('#view-'+name);v.hidden=false;document.body.dataset.view=name;$$('[data-view]').forEach(x=>x.dataset.view===name?x.setAttribute('aria-current','page'):x.removeAttribute('aria-current'));if(name==='cases')renderCases();window.scrollTo({top:0,behavior:prefs.calm?'auto':'smooth'});const h=v.querySelector('h2');if(h)h.focus({preventScroll:true})}
 $$('[data-view]').forEach(b=>b.onclick=()=>showView(b.dataset.view));
 const prefs=(()=>{try{return JSON.parse(localStorage.getItem('fixtogether-prefs')||'{}')}catch{return{}}})();
@@ -57,9 +57,9 @@ $('#camBtn').onclick=async()=>{if(stream)return;try{stream=await navigator.media
 $('#recBtn').onclick=()=>{if(!window.MediaRecorder){$('#camMsg').textContent='Recording is not supported in this browser. Upload a video instead.';return}
  if(recorder&&recorder.state==='recording'){recorder.stop();return}
  chunks=[];recorder=new MediaRecorder(stream);recorder.ondataavailable=e=>e.data.size&&chunks.push(e.data);
- recorder.onerror=()=>{clearInterval(timerInt);$('#camMsg').textContent='Recording failed. Turn the camera on and try again, or upload a video.';$('#recBtn').disabled=true;$('#camBtn').textContent='Turn camera on to record again'};
- recorder.onstop=()=>{stream&&stream.getTracks().forEach(t=>t.stop());stream=null;setVideo(new Blob(chunks,{type:recorder.mimeType||'video/webm'}));$('#recBtn').innerHTML='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6" fill="#E4572E"/></svg> Record';$('#recBtn').disabled=true;$('#camBtn').textContent='Turn camera on to record again';$('#timer').textContent='';clearInterval(timerInt)};
- recorder.start();started=Date.now();$('#recBtn').innerHTML='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2" fill="#E4572E"/></svg> Stop';
+ recorder.onerror=()=>{$('#recBadge').classList.remove('on');clearInterval(timerInt);$('#camMsg').textContent='Recording failed. Turn the camera on and try again, or upload a video.';$('#recBtn').disabled=true;$('#camBtn').textContent='Turn camera on to record again'};
+ recorder.onstop=()=>{$('#recBadge').classList.remove('on');stream&&stream.getTracks().forEach(t=>t.stop());stream=null;setVideo(new Blob(chunks,{type:recorder.mimeType||'video/webm'}));$('#recBtn').innerHTML='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6" fill="#E4572E"/></svg> Record';$('#recBtn').disabled=true;$('#camBtn').textContent='Turn camera on to record again';$('#timer').textContent='';clearInterval(timerInt)};
+ $('#recBadge').classList.add('on');recorder.start();started=Date.now();$('#recBtn').innerHTML='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2" fill="#E4572E"/></svg> Stop';
  timerInt=setInterval(()=>{const s=Math.floor((Date.now()-started)/1000);$('#timer').textContent=s+'s / 120s';if(s>=120)recorder.stop()},250);
 };
 $('#file').onchange=e=>{videoBlob=e.target.files[0]||null;if(videoBlob&&!/^video\//.test(videoBlob.type)){alert('Please choose a video file.');videoBlob=null;e.target.value=''}if(videoBlob&&videoBlob.size>25*1024*1024){alert('Video too large (max 25 MB). Record a shorter clip.');videoBlob=null;e.target.value=''}setVideo(videoBlob)};
