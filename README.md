@@ -64,6 +64,11 @@ Show card redesigned modern: glass card, logo header, ear-off SVG badge (no emoj
 ## v2.2.0
 Camera controls below the frame are two equal full-width columns matching the frame width; camera frame size unchanged.
 
-- v2.4: device share sheet for the sharing packet (copy fallback) and Clear saved information (cases + draft + preferences) in My cases backup.
+## v2.4.0
+ device share sheet for the sharing packet (copy fallback) and Clear saved information (cases + draft + preferences) in My cases backup.
 
-- v2.5: hierarchy proportions — primary actions larger, secondary slim, columns not equalised.
+## v2.5.0
+ hierarchy proportions — primary actions larger, secondary slim, columns not equalised.
+
+## v2.6.0
+Hierarchy continued (JarvisAI ranking): camera workspace large vs transcript rail slim, form columns 1.5/1, Continue/Save/Share dominant with Back/Clear/Copy slim, search wide vs filter slim — columns are not equalised (same-type tap targets stay even). Case detail gains an actionable next-step strip (who acts, what, by when; reopen if unresolved) and saving now states plainly: saved on this device is not delivered — send the sharing packet.

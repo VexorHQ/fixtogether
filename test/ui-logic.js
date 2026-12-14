@@ -2,7 +2,7 @@ const fs=require('fs'),assert=require('assert');
 const src=fs.readFileSync('public/app.js','utf8');
 const grab=n=>{const i=src.indexOf('function '+n);let d=0,j=src.indexOf('){',i)+1;for(let k=j;k<src.length;k++){if(src[k]==='{')d++;if(src[k]==='}'&&--d===0)return src.slice(i,k+1)}};
 eval(src.slice(src.indexOf('const STATUSES'),src.indexOf('const cases=')));
-eval(grab('commLines'));eval(grab('landlordMessage'));eval(grab('followUpMessage'));eval(grab('statusStep'));eval(grab('replyKeyDetails'));eval(grab('buildICS'));eval(grab('tenantReply'));eval(grab('plainSummary'));
+eval(grab('commLines'));eval(grab('landlordMessage'));eval(grab('followUpMessage'));eval(grab('statusStep'));eval(grab('replyKeyDetails'));eval(grab('buildICS'));eval(grab('tenantReply'));eval(grab('plainSummary'));eval(grab('nextAction'));
 const c={id:'FT-ONE1',issue:'Leak',location:'Kitchen',since:'',urgency:'Urgent',access:'Mornings',action:'Visit',notes:'Drip',transcript:'signed words',created:new Date(Date.now()-50*36e5).toISOString()};
 assert(landlordMessage(c).includes('not stated — please ask me'));
 assert(!landlordMessage(c,{access:false,notes:false}).includes('Mornings'));
@@ -39,4 +39,8 @@ assert(plainSummary(c3).includes('Step 1 of 4')&&plainSummary(c3).includes('leak
 assert(sanitizeCase({id:'FT-PH1',issue:'Leak',photoNames:['a.jpg',5,'b.jpg'],commPrefs:{flash:1}}).photoNames.length===2);
 assert(sanitizeCase({id:'FT-PH1',issue:'Leak',commPrefs:{flash:1}}).commPrefs.flash===true);
 assert(src.includes('Show my card')===false&&src.includes('showCard')&&src.includes('navigator.vibrate'));
+assert(nextAction(c3).who==='You first'&&nextAction(c3).what.includes('does not send'));
+assert(nextAction({...c3,status:'Replied'}).who==='You');
+assert(nextAction({...c3,status:'Done'}).what.includes('Reopen'));
+assert(src.includes('not sent yet')&&src.includes('nextStrip'));
 console.log('ui logic ok');
