@@ -24,3 +24,6 @@ Built as a hackathon prototype. API access opens 16 Dec 2026 08:00 ET; live reco
 
 ## v0.3.0
 Field provenance panel (signed / edited by you / not stated), sharing packet controls (access/notes/transcript opt-in; copy never sends), reply target by urgency with overdue badge and grounded follow-up draft. Manual edits are never overwritten by re-structuring.
+
+## v0.4.0
+Trust & continuity: per-field provenance inside the saved case, reply due date with overdue hours, validated whole-file backup export/import (duplicates skipped, invalid files rejected whole), persisted large-text/contrast, focus-managed navigation, judge checklist. Bug fixes: record-again after camera stop, stale confirmation after re-structuring, default-urgency provenance, stored-ID validation/escaping, quota-safe updates, guarded status transitions with reopen.

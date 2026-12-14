@@ -9,3 +9,6 @@
 
 ## v0.3.0 beats
 Show the provenance panel after the demo transcript, edit one field (badge flips to “edited by you”), untick access in the sharing packet, then draft the follow-up.
+
+## v0.4.0 beat (30s)
+Open the saved case: provenance per field + reply due date. Export backup, delete, import back; show an invalid file rejected whole. Toggle large text, reload — it persists.

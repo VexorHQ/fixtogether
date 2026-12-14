@@ -26,3 +26,9 @@ footer{padding:24px 4vw;border-top:2px solid var(--line)}:focus-visible{outline:
 .skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:#fff;padding:8px;z-index:9}
 
 .evidence{border:2px dashed var(--green);border-radius:12px;padding:12px;background:#eef5ef}.evidence ul{margin:6px 0;padding-left:20px}.badge{display:inline-block;border:2px solid var(--ink);border-radius:99px;padding:1px 9px;font-size:.85em;font-weight:700}.badge.overdue{background:#f6d7b8}.packet label{display:inline-block;margin:6px 14px 6px 0}
+
+.emergency{border:3px solid var(--amber);background:#fff1df;border-radius:12px;padding:12px;font-weight:700}
+.backup{margin:14px 0}.importLabel{margin:0}.importLabel input{display:inline;width:auto}
+nav button[aria-current="page"]{background:var(--green);color:#fff;font-weight:700}
+.prov{margin:6px 0;padding-left:20px}.due{font-weight:700}
+@media print{#view-cases .backup,#search,#filter{display:none}}
