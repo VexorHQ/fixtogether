@@ -351,3 +351,34 @@ header .tools{margin-left:auto;justify-content:flex-end}
  body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
  .tabbar{left:0;right:0;bottom:0;transform:none;width:100%;border-radius:22px 22px 0 0;border-left:0;border-right:0;border-bottom:0;padding:8px max(14px,calc((100% - 520px)/2)) calc(8px + env(safe-area-inset-bottom));box-shadow:0 -10px 30px rgba(11,42,91,.16)}
 }
+
+/* v1.6 compact app screens per tab */
+#accessToggle{display:none}
+.steps li{padding:0}
+.steps li button{display:flex;align-items:center;gap:9px;border:0;background:transparent;min-height:48px;padding:8px 18px 8px 9px;border-radius:99px;font-weight:700;box-shadow:none}
+body[data-step="1"] .steps li:nth-child(1),body[data-step="2"] .steps li:nth-child(2){background:linear-gradient(135deg,#155EEF,#07808D);color:#fff}
+body[data-step="1"] .steps li:nth-child(1) button,body[data-step="2"] .steps li:nth-child(2) button{color:#fff}
+@media(max-width:820px){
+ header{flex-wrap:wrap}
+ #accessToggle{display:block;position:absolute;right:12px;top:12px;min-height:42px;padding:8px 14px;border-radius:99px;font-size:14px}
+ header .tools{display:none}
+ body.accessOpen header .tools{display:flex}
+ .hero{padding:18px 18px 16px}
+ .hero h1{font-size:31px}
+ .hero p.lead{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:15px}
+ .heroBadges{display:none}
+ .kicker{font-size:12.5px;padding:6px 12px}
+ #apiStatus{font-size:12.5px}
+ body[data-step="1"] #checkHeading,body[data-step="1"] #caseForm{display:none}
+ body[data-step="2"] .commPrefs,body[data-step="2"] #signHeading,body[data-step="2"] #view-new>.grid,body[data-step="2"] .hero{display:none}
+ .commPrefs{margin:14px 0}
+ .frame{min-height:220px}.frame video{height:240px}
+ h2{margin:22px 0 12px}
+}
+@media(max-width:820px){
+ header{justify-content:center;min-height:64px}
+ .brand{position:absolute;left:50%;transform:translateX(-50%)}
+ #view-new{display:flex;flex-direction:column}
+ #view-new .steps{order:1}#signHeading{order:2}#view-new>.grid{order:3}.commPrefs{order:4}#checkHeading{order:5}#caseForm{order:6}
+}
+@media(max-width:820px){.brand{left:44%;font-size:20px}.brand small{font-size:10.5px}#accessToggle{padding:8px 11px;font-size:13.5px}}

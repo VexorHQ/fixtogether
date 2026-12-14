@@ -43,7 +43,7 @@ $('#photoFile').onchange=e=>{const files=[...e.target.files].filter(f=>/^image\/
 document.body.dataset.view='new';$$('[data-view="new"]').forEach(x=>x.setAttribute('aria-current','page'));
 $('#tabCard').onclick=()=>$('#showCard').click();
 $('#heroCard').onclick=()=>$('#showCard').click();
-$('#heroStart').onclick=()=>{showView('new');document.querySelector('#view-new h2').scrollIntoView({behavior:prefs.calm?'auto':'smooth'});$('#camBtn').focus({preventScroll:true})};
+document.body.dataset.step='1';$$('[data-step]').forEach(b=>b.onclick=()=>{document.body.dataset.step=b.dataset.step;window.scrollTo({top:0,behavior:prefs.calm?'auto':'smooth'})});$('#accessToggle').onclick=()=>{const o=document.body.classList.toggle('accessOpen');$('#accessToggle').setAttribute('aria-expanded',o)};$('#heroStart').onclick=()=>{showView('new');document.body.dataset.step='1';document.querySelector('#view-new h2').scrollIntoView({behavior:prefs.calm?'auto':'smooth'});$('#camBtn').focus({preventScroll:true})};
 let installPrompt=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;$('#installApp').hidden=false});$('#installApp').onclick=async()=>{if(!installPrompt)return;installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;$('#installApp').hidden=true};
 const draftKey='fixtogether-draft';
 function saveDraft(){try{const f=$('#caseForm');localStorage.setItem(draftKey,JSON.stringify({transcript:$('#transcript').value,fields:Object.fromEntries(fieldNames.map(n=>[n,f.elements[n].value])),source:draftSource,lowLines,edited:[...editedFields],structured:[...structuredFields],transcriptEdited,at:new Date().toISOString()}));$('#draftMsg').textContent='Draft saved on this device only.'}catch{$('#draftMsg').textContent='Draft could not be saved (storage full).'}}
@@ -104,7 +104,7 @@ function structure(){
  set('access',/text me/.test(t)?'Text me on arrival':'');
  set('action',/appointment|visit|book/.test(t)?'Book a repair visit':'Arrange repair');renderEvidence();saveDraft();
 }
-$('#structure').onclick=structure;
+$('#structure').onclick=()=>{structure();document.body.dataset.step='2';window.scrollTo({top:0,behavior:prefs.calm?'auto':'smooth'})};
 try{const d=JSON.parse(localStorage.getItem(draftKey)||'null');if(d&&d.fields){$('#transcript').value=str(d.transcript,5000);fieldNames.forEach(n=>{const v=str(d.fields[n],2000);$('#caseForm').elements[n].value=n==='urgency'&&!['Routine','Soon','Urgent','Emergency — call local emergency services first'].includes(v)?'Routine':v});draftSource=str(d.source,80)||'typed by you';lowLines=Math.max(0,Math.min(99,parseInt(d.lowLines)||0));(d.edited||[]).forEach(n=>fieldNames.includes(n)&&editedFields.add(n));(d.structured||[]).forEach(n=>fieldNames.includes(n)&&structuredFields.add(n));transcriptEdited=!!d.transcriptEdited;$('#draftMsg').textContent='Draft restored from this device ('+new Date(d.at).toLocaleString()+'). Check it before confirming.';renderEvidence()}}catch{}
 $('#clearDraft').onclick=()=>{$('#caseForm').reset();$('#transcript').value='';editedFields.clear();structuredFields.clear();transcriptEdited=false;lowLines=0;draftSource='typed by you';$('#confirm').checked=false;clearDraft();renderEvidence()};
 
