@@ -454,3 +454,15 @@ body[data-view="cases"] .hero,body[data-view="how"] .hero{display:none}
 }
 .ic{width:17px;height:17px;vertical-align:-3px;flex:0 0 auto}
 button .ic,span .ic{margin-right:2px}
+
+/* v1.8 access panel never overlaps: header is a grid, tools own full row */
+@media(max-width:820px){
+ header{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:10px;row-gap:0;min-height:64px}
+ .brand{position:static;transform:none;margin:0;justify-self:start;min-width:0}
+ #accessToggle{position:static;justify-self:end}
+ header nav{display:none}
+ header .tools{display:none;grid-column:1/-1}
+ body.accessOpen header .tools{display:grid;grid-template-columns:1fr 1fr;margin:10px 0 2px;gap:8px}
+ body.accessOpen header .tools button{width:100%;min-height:46px}
+}
+@media(max-width:420px){.brand{font-size:19px}.brand small{font-size:10px}}
