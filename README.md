@@ -75,3 +75,6 @@ Hierarchy continued (JarvisAI ranking): camera workspace large vs transcript rai
 
 ## v2.7.0
 Slim button hierarchy (Junes: buttons were still all large): base 40px, primary 46-50px dominant by width+colour, secondary/ghost/chips/tools 34-40px; Easy tap restores large targets. Tenant entry permission (JarvisAI ranking): enter only while home / contact first / may enter if no reply, optional trusted person — rides in packet, show card and visit card as the tenant's instruction to confirm, never landlord-confirmed.
+
+## v2.8.0
+Camera/head frame restored large (340px desktop, 320px mobile — never slimmed); the three step pills (1 Sign / 2 Contact / 3 Check & save) slimmed to 34px with 22px number badges. Easy tap enlarges pills again.
