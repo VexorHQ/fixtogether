@@ -74,8 +74,8 @@ const fieldNames=['issue','location','since','urgency','access','action','notes'
 function fieldOrigin(n){const v=$('#caseForm').elements[n].value.trim();if(!v)return'not stated — will say so, never invented';if(editedFields.has(n))return'edited by you';if(structuredFields.has(n))return draftSource+(transcriptEdited?' (transcript edited by you)':'');return'default — please check it'}
 function renderEvidence(){const f=$('#caseForm');$('#emergencyNote').hidden=!/Emergency/.test(f.elements.urgency.value);$('#evidence').innerHTML='<b>Where each field came from</b><ul>'+fieldNames.map(n=>{const v=f.elements[n].value.trim();return `<li><b>${n}:</b> ${esc(v||'—')} <span class="badge">${esc(fieldOrigin(n))}</span></li>`}).join('')+'</ul>'+(lowLines?`<p><b>${lowLines} low-confidence line(s)</b> need your check before confirming.</p>`:'')}
 fieldNames.forEach(n=>{$('#caseForm').elements[n].addEventListener('input',()=>{editedFields.add(n);$('#confirm').checked=false;renderEvidence();saveDraft()})});
-$$('[data-issue]').forEach(b=>b.onclick=()=>{const f=$('#caseForm');f.elements.issue.value=b.dataset.issue;editedFields.add('issue');$('#confirm').checked=false;renderEvidence();saveDraft()});
-$$('[data-location]').forEach(b=>b.onclick=()=>{const f=$('#caseForm');f.elements.location.value=b.dataset.location;editedFields.add('location');$('#confirm').checked=false;renderEvidence();saveDraft()});
+$$('[data-issue]').forEach(b=>b.onclick=()=>{$$('[data-issue]').forEach(x=>x.setAttribute('aria-pressed',x===b));const f=$('#caseForm');f.elements.issue.value=b.dataset.issue;editedFields.add('issue');$('#confirm').checked=false;renderEvidence();saveDraft()});
+$$('[data-location]').forEach(b=>b.onclick=()=>{$$('[data-location]').forEach(x=>x.setAttribute('aria-pressed',x===b));const f=$('#caseForm');f.elements.location.value=b.dataset.location;editedFields.add('location');$('#confirm').checked=false;renderEvidence();saveDraft()});
 $('#transcript').addEventListener('input',()=>{transcriptEdited=true;$('#confirm').checked=false;renderEvidence();saveDraft()});
 function structure(){
  const t=$('#transcript').value.toLowerCase(),f=$('#caseForm');
