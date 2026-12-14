@@ -7,3 +7,5 @@
 - Demo: labelled demo transcript runs the full loop in under a minute; live API demo after 16 Dec activation.
 
 Honest limits: recognition can err (names/numbers), no Deaf user testing yet, cases are localStorage on one device, landlord sending is copy-and-send through the tenant's usual channel, not a replacement for interpreters or emergency services.
+
+- v0.3.0: per-field provenance + low-confidence count saved on the case, sharing-packet opt-ins, urgency reply targets/overdue follow-up — JarvisAI ranking applied (evidence/uncertainty + sharing control).

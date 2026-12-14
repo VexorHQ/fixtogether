@@ -6,3 +6,6 @@
 4. (1:30) My cases → grounded landlord message (unknowns explicit) → Copy.
 5. (2:00) Landlord reply in English → Show reply signed → avatar beside original text → Confirm visit → timeline.
 6. (2:40) Export JSON / print record. Close on honest limits.
+
+## v0.3.0 beats
+Show the provenance panel after the demo transcript, edit one field (badge flips to “edited by you”), untick access in the sharing packet, then draft the follow-up.

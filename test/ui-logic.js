@@ -1,0 +1,12 @@
+const fs=require('fs'),assert=require('assert');
+const src=fs.readFileSync('public/app.js','utf8');
+const grab=n=>{const i=src.indexOf('function '+n);let d=0,j=src.indexOf('){',i)+1;for(let k=j;k<src.length;k++){if(src[k]==='{')d++;if(src[k]==='}'&&--d===0)return src.slice(i,k+1)}};
+eval(grab('landlordMessage'));eval(grab('followUpMessage'));
+const c={id:'FT-1',issue:'Leak',location:'Kitchen',since:'',urgency:'Urgent',access:'Mornings',action:'Visit',notes:'Drip',transcript:'signed words',created:new Date(Date.now()-50*36e5).toISOString()};
+assert(landlordMessage(c).includes('not stated — please ask me'));
+assert(!landlordMessage(c,{access:false,notes:false}).includes('Mornings'));
+assert(!landlordMessage(c).includes('signed words'));
+assert(landlordMessage(c,{transcript:true}).includes('signed words'));
+assert(followUpMessage(c).includes('50 hours ago'));
+assert(src.includes('edited by you')&&src.includes('reply overdue')&&src.includes('Sharing packet'));
+console.log('ui logic ok');

@@ -3,7 +3,7 @@
  "private": true,
  "scripts": {
   "start": "node server.js",
-  "test": "node test/smoke.js && node test/proxy-mock.js"
+  "test": "node test/smoke.js && node test/proxy-mock.js && node test/ui-logic.js"
  },
- "version": "0.2.0"
+ "version": "0.3.0"
 }

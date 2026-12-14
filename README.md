@@ -21,3 +21,6 @@ Built as a hackathon prototype. API access opens 16 Dec 2026 08:00 ET; live reco
 - Static demo (labelled demo mode): GitHub Pages from `public/` via the repo `docs/` mirror is not used; Pages serves the `gh-pages` branch containing `public/` contents.
 - Live API: deploy the repo root to Vercel (functions in `api/`, static in `public/`) or run `node server.js` anywhere; set `SIGN_SPEAK_API_KEY` in env only. See `API-DEC16.md`.
 - Judging map: `JUDGING.md` · Demo script: `DEMO.md`
+
+## v0.3.0
+Field provenance panel (signed / edited by you / not stated), sharing packet controls (access/notes/transcript opt-in; copy never sends), reply target by urgency with overdue badge and grounded follow-up draft. Manual edits are never overwritten by re-structuring.
