@@ -466,3 +466,21 @@ button .ic,span .ic{margin-right:2px}
  body.accessOpen header .tools button{width:100%;min-height:46px}
 }
 @media(max-width:420px){.brand{font-size:19px}.brand small{font-size:10px}}
+
+/* v1.9 visual audit fixes: steps fit, chips grid, attached tab bar, compact hero */
+@media(max-width:820px){
+ .steps{display:grid;grid-template-columns:1fr 1.15fr 1.35fr;gap:7px;overflow:visible}
+ .steps li{padding:4px;min-width:0;justify-content:center}
+ .steps li button{width:100%;justify-content:center;padding:5px 4px;min-height:42px;font-size:13px;gap:6px;white-space:nowrap}
+ .steps b{width:25px;height:25px;font-size:13px;flex:0 0 auto}
+ .chips{display:grid;grid-template-columns:1fr 1fr;overflow:visible;gap:8px}
+ .chip{width:100%;justify-content:flex-start;min-height:46px;padding:9px 12px;font-size:14px}
+ .chip svg{width:19px;height:19px;flex:0 0 auto}
+ .tabbar{left:0;right:0;bottom:0;border-radius:22px 22px 0 0;padding:7px 10px calc(7px + env(safe-area-inset-bottom));border-left:0;border-right:0;border-bottom:0}
+ .tabbar button{min-height:54px;border-radius:16px}
+ .hero{padding:13px 15px 11px}.hero h1{font-size:23px}
+ .heroBadges{display:none}
+ .guide{inset:9% 24%;opacity:.5}
+ #camMsg{z-index:2}
+ .tools button{display:flex;align-items:center;justify-content:center;gap:7px}
+}

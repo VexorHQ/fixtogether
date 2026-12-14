@@ -51,3 +51,6 @@ Compact app screens: mobile hero shortened with CTAs first, accessibility toolba
 
 ## v1.7.0
 App screens, minimal scroll (JarvisAI ranking): New is a 3-step flow — 1 Sign, 2 Contact, 3 Check & save — one step per phone screen with Back/Continue, answers kept between steps; compact hero without example card on phones; footer hidden on phones; backup/import and judge checklist folded into expandable panels; check-form fields in two columns and quick-pick chips in swipe rows. Scrolling still allowed with large text/zoom.
+
+## v1.9.0
+Visual audit fixes (mobile screenshots, all views, before upload): step pills fit without clipping, quick-pick chips in a visible 2-column grid (all SVG icons, no emoji), bottom tab bar attached full-width instead of floating, compact hero, camera guide behind the message, SVG icons on every Access tool. Urgent/Emergency now shows clear next steps (JarvisAI ranking: hazard escalation).
