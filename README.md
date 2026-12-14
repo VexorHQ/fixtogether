@@ -48,3 +48,6 @@ Visual-bug audit round (JarvisAI ranking + 14 screenshots mobile/desktop, all vi
 
 ## v1.6.0
 Compact app screens: mobile hero shortened with CTAs first, accessibility toolbar folded behind an Access button, Sign and Check are separate step screens (tapping Build case draft moves to Check), sign panel before contact preferences, attached bottom tab bar, navbar right on desktop and brand centred on mobile.
+
+## v1.7.0
+App screens, minimal scroll (JarvisAI ranking): New is a 3-step flow — 1 Sign, 2 Contact, 3 Check & save — one step per phone screen with Back/Continue, answers kept between steps; compact hero without example card on phones; footer hidden on phones; backup/import and judge checklist folded into expandable panels; check-form fields in two columns and quick-pick chips in swipe rows. Scrolling still allowed with large text/zoom.
