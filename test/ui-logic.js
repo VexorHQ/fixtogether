@@ -43,4 +43,8 @@ assert(nextAction(c3).who==='You first'&&nextAction(c3).what.includes('does not 
 assert(nextAction({...c3,status:'Replied'}).who==='You');
 assert(nextAction({...c3,status:'Done'}).what.includes('Reopen'));
 assert(src.includes('not sent yet')&&src.includes('nextStrip'));
+const c4={...c,commPrefs:{method:'Text message',entry:'Only while I am home',trusted:'Sam'}};
+assert(landlordMessage(c4).includes('Entry permission: only while i am home')&&landlordMessage(c4).includes('Trusted person'));
+assert(!landlordMessage(c4,{comm:false}).includes('Entry permission'));
+assert.equal(sanitizeCase({id:'FT-EN1',issue:'Leak',commPrefs:{entry:'Only while I am home',trusted:'Sam'}}).commPrefs.entry,'Only while I am home');
 console.log('ui logic ok');

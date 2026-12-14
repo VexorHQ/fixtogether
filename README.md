@@ -72,3 +72,6 @@ Camera controls below the frame are two equal full-width columns matching the fr
 
 ## v2.6.0
 Hierarchy continued (JarvisAI ranking): camera workspace large vs transcript rail slim, form columns 1.5/1, Continue/Save/Share dominant with Back/Clear/Copy slim, search wide vs filter slim — columns are not equalised (same-type tap targets stay even). Case detail gains an actionable next-step strip (who acts, what, by when; reopen if unresolved) and saving now states plainly: saved on this device is not delivered — send the sharing packet.
+
+## v2.7.0
+Slim button hierarchy (Junes: buttons were still all large): base 40px, primary 46-50px dominant by width+colour, secondary/ghost/chips/tools 34-40px; Easy tap restores large targets. Tenant entry permission (JarvisAI ranking): enter only while home / contact first / may enter if no reply, optional trusted person — rides in packet, show card and visit card as the tenant's instruction to confirm, never landlord-confirmed.

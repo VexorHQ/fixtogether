@@ -629,3 +629,46 @@ body.contrast .nextWho{background:#000}
 .shareRow button:not(#shareMsg){font-size:13.5px;padding:8px 2px;white-space:nowrap}
 @media(max-width:560px){.shareRow{grid-template-columns:1.95fr .58fr .9fr .74fr}}
 .shareRow #shareMsg{font-size:15px}
+
+/* v2.7 slim hierarchy (Junes: buttons still all large) — primary dominant by width+colour, not height.
+   Base slim, primary medium, secondary/ghost/chips/tools slimmer. Easy tap restores large targets. */
+button{min-height:40px;padding:8px 16px;font-size:14.5px;border-radius:12px}
+.primary{min-height:46px;padding:10px 20px;font-size:15.5px}
+nav button{min-height:38px;padding:7px 14px}
+.tools button{min-height:34px;padding:6px 12px;font-size:13px}
+#accessToggle{min-height:36px;padding:7px 14px;font-size:13.5px}
+.heroCta{min-height:44px;padding:10px 18px;font-size:15.5px}
+.heroCtas .heroCta:first-child{min-height:48px;font-size:16px}
+.heroCtas .heroCta:last-child{min-height:40px;font-size:14px}
+.steps li button{min-height:40px;padding:6px 14px 6px 7px;font-size:14px}
+.aslBtn{min-height:36px;padding:7px 14px;font-size:13.5px}
+.frame+.row #camBtn{height:46px;min-height:46px;font-size:15px}
+.frame+.row #recBtn{height:40px;min-height:40px;font-size:14px}
+#recognize{min-height:48px;font-size:15.5px}
+#demoBtn,#discardVideo{min-height:38px;font-size:13.5px;padding:7px 12px}
+#structure{min-height:48px;font-size:16px}
+.chip{min-height:40px;padding:8px 12px;font-size:14px;gap:7px}
+.chip svg{width:15px;height:15px}
+.stepNav .primary{min-height:48px;font-size:16px;padding:9px 8px}
+.stepNav .ghostBtn{min-height:40px;font-size:14px}
+#caseForm>button.primary{min-height:50px;font-size:16.5px}
+#caseForm>.ghostBtn,#clearDraft{min-height:38px;font-size:13.5px}
+.commPrefs .row .primary{min-height:48px;font-size:15.5px}
+.shareRow #shareMsg{min-height:46px;font-size:15px}
+.shareRow button:not(#shareMsg){min-height:38px;font-size:13px}
+.replyBtns button{min-height:42px;font-size:14px;padding:8px 12px}
+#signReply,#confirmVisit{min-height:46px;font-size:15px}
+#doneCase,#reopenCase,#exportCase,#printCase,#deleteCase{min-height:38px;font-size:13.5px;padding:7px 12px}
+.backupRow #exportAll{min-height:46px}
+.backupRow .importLabel,.backupRow #clearSaved{min-height:40px;font-size:13.5px}
+.saveConfirm #viewSaved{min-height:46px}
+.saveConfirm #copyRef{min-height:38px;font-size:13.5px}
+.plainBox #readAloud{min-height:44px}
+.plainBox #stopRead{min-height:38px;font-size:13.5px}
+#search{min-height:46px;font-size:15px}
+#filter{min-height:40px;font-size:14px}
+input,select{min-height:42px}
+.tabbar button{min-height:52px}
+body.easy button,body.easy .chip,body.easy nav button{min-height:56px;padding:14px 20px;font-size:1.05em}
+body.easy .primary,body.easy #recognize,body.easy #structure,body.easy .stepNav .primary,body.easy #caseForm>button.primary{min-height:62px}
+body.easy .tools button{min-height:50px}
