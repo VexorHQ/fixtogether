@@ -48,3 +48,10 @@ assert(landlordMessage(c4).includes('Entry permission: only while i am home')&&l
 assert(!landlordMessage(c4,{comm:false}).includes('Entry permission'));
 assert.equal(sanitizeCase({id:'FT-EN1',issue:'Leak',commPrefs:{entry:'Only while I am home',trusted:'Sam'}}).commPrefs.entry,'Only while I am home');
 console.log('ui logic ok');
+eval(grab('resolutionOutcome'));eval(grab('resolutionMessage'));
+assert.equal(resolutionOutcome('Fixed').status,'Done');
+assert.equal(resolutionOutcome('Not fixed').status,'Open');
+assert.equal(resolutionOutcome('junk'),null);
+assert(resolutionMessage({...c,resolution:{result:'Not fixed',note:'Still dripping'},commPrefs:{noCall:true}}).includes('do not voice-call'));
+assert.equal(sanitizeCase({id:'FT-R1',issue:'Leak',resolution:{result:'Hacked',note:'x'}}).resolution.result,'');
+assert.equal(sanitizeCase({id:'FT-R2',issue:'Leak',resolution:{result:'Fixed',at:'junk'}}).resolution.result,'Fixed');
