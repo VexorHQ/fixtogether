@@ -770,3 +770,21 @@ header{padding:6px 12px}
 #apiStatus{font-size:12px;padding:6px 10px}
 @media(max-width:820px){.brand small{display:none}.brand{font-size:19px}}
 .verPill{font-style:normal;font-size:10.5px;font-weight:800;color:#fff;background:linear-gradient(90deg,#155EEF,#0E9F8A);padding:2px 7px;border-radius:999px;vertical-align:2px;letter-spacing:.02em}
+
+/* v3.1 audit: hero spacing, show-card full-height slim badge, tab hierarchy calmer */
+.hero h1{letter-spacing:-.01em}
+.cardOverlay{inset:0;min-height:100dvh;display:grid;place-items:center}
+.cardOverlay[hidden]{display:none}
+.showCard{padding:20px 18px 18px;border-radius:26px}
+.showBadge{width:48px;height:48px;margin:10px auto 4px;border-radius:16px}
+.showBadge svg{width:26px;height:26px}
+.showBig{font-size:34px;margin:6px 0 2px}
+.showBig2{font-size:22px;margin:0 0 14px}
+#showCardList{gap:8px;margin-bottom:14px}
+#showCardList li{padding:10px 14px 10px 38px;font-size:15.5px;border-radius:14px}
+#showCardList li::before{left:13px;top:14px;width:13px;height:13px}
+#closeCard{min-height:44px;width:100%}
+.tabbar button[data-view="new"]{flex:1.08}
+.tabbar button:not([data-view="new"]){flex:.97}
+.tabbar button{min-height:50px;border-radius:14px}
+body.easy .tabbar button{min-height:60px}
