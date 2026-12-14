@@ -795,3 +795,7 @@ body.easy .tabbar button{min-height:60px}
 .resBtns button[data-res="Partly fixed"]{background:#FFF4E0;border-color:#E8A33D;color:#7A4A00}
 .resBtns button[data-res="Not fixed"]{background:#FDECEA;border-color:#E4572E;color:#8F2D12}
 body.contrast .resolutionBox{background:#fff;border-color:#000}
+/* v3.4 evidence log */
+.updBtns button{min-height:36px;padding:7px 12px;font-size:13.5px;border-radius:999px}
+#updText{flex:1 1 220px;min-height:40px}
+#addUpd{flex:0 0 auto;min-height:40px}
