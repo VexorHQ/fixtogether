@@ -16,7 +16,7 @@ async function proxy(res,endpoint,payload){
 const server=http.createServer(async(req,res)=>{
  try{
   const u=new URL(req.url,'http://x');
-  if(u.pathname==='/api/health')return send(res,200,JSON.stringify({ok:true,version:'3.1.0',apiConfigured:!!KEY,models:['iris.5.glimpse','iris.5.glance','iris.5.view','iris.5.gaze']}));
+  if(u.pathname==='/api/health')return send(res,200,JSON.stringify({ok:true,version:'3.4.0',apiConfigured:!!KEY,models:['iris.5.glimpse','iris.5.glance','iris.5.view','iris.5.gaze']}));
   if(req.method==='POST'&&u.pathname==='/api/recognize'){
    const j=JSON.parse(await body(req,40*1024*1024));
    if(!j.payload||typeof j.payload!=='string'||j.payload.length<100||!/^[A-Za-z0-9+/=\s]+$/.test(j.payload))return send(res,400,JSON.stringify({error:'Video payload missing'}));

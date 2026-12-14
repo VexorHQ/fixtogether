@@ -2,7 +2,7 @@ const fs=require('fs'),assert=require('assert');
 const src=fs.readFileSync('public/app.js','utf8');
 const grab=n=>{const i=src.indexOf('function '+n);let d=0,j=src.indexOf('){',i)+1;for(let k=j;k<src.length;k++){if(src[k]==='{')d++;if(src[k]==='}'&&--d===0)return src.slice(i,k+1)}};
 eval(src.slice(src.indexOf('const STATUSES'),src.indexOf('const cases=')));
-eval(grab('commLines'));eval(grab('landlordMessage'));eval(grab('followUpMessage'));eval(grab('statusStep'));eval(grab('replyKeyDetails'));eval(grab('buildICS'));eval(grab('tenantReply'));eval(grab('plainSummary'));eval(grab('nextAction'));
+eval(grab('commLines'));eval(grab('tenantUpdates'));eval(grab('landlordMessage'));eval(grab('followUpMessage'));eval(grab('statusStep'));eval(grab('replyKeyDetails'));eval(grab('buildICS'));eval(grab('tenantReply'));eval(grab('plainSummary'));eval(grab('nextAction'));
 const c={id:'FT-ONE1',issue:'Leak',location:'Kitchen',since:'',urgency:'Urgent',access:'Mornings',action:'Visit',notes:'Drip',transcript:'signed words',created:new Date(Date.now()-50*36e5).toISOString()};
 assert(landlordMessage(c).includes('not stated — please ask me'));
 assert(!landlordMessage(c,{access:false,notes:false}).includes('Mornings'));
@@ -62,3 +62,9 @@ assert.equal(escalationInfo(old).level,2);assert(escalationInfo(old).waiting.inc
 assert.equal(escalationInfo({...old,status:'Done'}).level,0);
 assert(escalationMessage(old).includes('formal follow-up')&&escalationMessage(old).includes('do not voice-call'));
 assert(src.includes('Escalation message')&&src.includes('escalationInfo'));
+
+const c5={...c,timeline:[{at:new Date().toISOString(),text:'Still leaking',kind:'tenant'},{at:new Date().toISOString(),text:'Case created'}]};
+assert(landlordMessage(c5).includes('My dated updates')&&landlordMessage(c5).includes('Still leaking'));
+assert(!landlordMessage(c5,{updates:false}).includes('Still leaking'));
+assert.equal(sanitizeCase({id:'FT-U1',issue:'Leak',timeline:[{at:new Date().toISOString(),text:'x',kind:'hacked'}]}).timeline[0].kind,'');
+assert(src.includes('Evidence log')&&src.includes('pktUpdates'));

@@ -92,3 +92,5 @@ Full E2E audit (50 checks, fake camera): fixed CSP blocking photo-evidence blob 
 Full E2E audit 32/32 (Access toggles, demo transcript, draft/provenance, chips SVG, Contact, Show card, save reference, search, detail, camera record, desktop/mobile overflow 0). Fixes: hero spacing, Show card slimmer badge/full-height overlay, calmer tab hierarchy, server health version, cache-bust v3.1.0. Camera frame stays large (334x352 mobile); step pills slim (28-29px).
 
 - v3.3.0: tenant resolution check (Fixed closes, Partly/Not fixed reopens with ready message), sanitized on import.
+
+- v3.4.0: evidence log — tenant adds dated updates (quick tap or own words), saved in timeline, optionally included in sharing packet; sanitized on import.
