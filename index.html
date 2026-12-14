@@ -1,9 +1,9 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>FixTogether — sign the repair, keep the record</title><link rel="stylesheet" href="style.css"><link rel="icon" href="logo.svg" type="image/svg+xml"><link rel="manifest" href="manifest.webmanifest"><meta name="description" content="ASL-first housing repair case builder using Sign-Speak IRIS 5"></head>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>FixTogether — sign the repair, keep the record</title><link rel="stylesheet" href="style.css"><link rel="icon" href="logo.svg" type="image/svg+xml"><meta name="theme-color" content="#155EEF"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="apple-touch-icon" href="logo.svg"><link rel="manifest" href="manifest.webmanifest"><meta name="description" content="ASL-first housing repair case builder using Sign-Speak IRIS 5"></head>
 <body><a class="skip" href="#main">Skip to main content</a>
 <header><a class="brand" href="#"><img src="logo.svg" alt=""><span>FixTogether<small>ASL-first repairs</small></span></a>
 <nav aria-label="Main"><button data-view="new">New repair</button><button data-view="cases">My cases</button><button data-view="how">How it works</button></nav>
-<div class="tools"><button id="largeText" aria-pressed="false">Large text</button><button id="contrast" aria-pressed="false">Contrast</button><button id="calmMotion" aria-pressed="false">Calm motion</button><button id="easyTap" aria-pressed="false">Easy tap</button><button id="visualAlerts" aria-pressed="false">Flash + vibrate alerts</button></div></header>
+<div class="tools"><button id="largeText" aria-pressed="false">Large text</button><button id="contrast" aria-pressed="false">Contrast</button><button id="calmMotion" aria-pressed="false">Calm motion</button><button id="easyTap" aria-pressed="false">Easy tap</button><button id="visualAlerts" aria-pressed="false">Flash + vibrate alerts</button><button id="installApp" hidden>Install app</button></div></header>
 <main id="main" tabindex="-1">
 <section class="hero"><div><p class="kicker">ASL-first housing repairs</p><h1>Sign the repair.<br><span class="hl">Keep</span> the <span class="hl2">record.</span></h1>
 <p class="lead">Record in ASL. FixTogether drafts a clear repair case you check before anything is sent — then brings the landlord’s reply back in signed form, with the original text beside it.</p>
@@ -77,6 +77,12 @@
 <p><b>Not validated with Deaf users yet.</b> That session is still needed; nothing here claims otherwise.</p>
 <p><b>Honest limits:</b> recognition can be wrong, especially names and numbers. This does not replace a qualified interpreter, and emergencies need local emergency services. Video is not stored by FixTogether; recognition sends it to Sign-Speak under their API terms.</p></section>
 </main>
+<nav class="tabbar" aria-label="App tabs">
+<button data-view="new"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span>New</span></button>
+<button data-view="cases"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8 10h8M8 14h5"/></svg><span>My cases</span></button>
+<button id="tabCard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M7 11h6M7 15h10"/></svg><span>Show card</span></button>
+<button data-view="how"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span>How</span></button>
+</nav>
 <div id="cardOverlay" class="cardOverlay" hidden role="dialog" aria-modal="true" aria-label="Show card"><div class="showCard"><p class="showBig">I am Deaf.</p><p class="showBig2">Please write or text me.</p><ul id="showCardList"></ul><button type="button" id="closeCard" class="primary">Close card</button></div></div>
 <footer><img src="logo.svg" alt="">Built for the IRIS 5 Hackathon · Sign-Speak API · Prototype — check every draft before sending.</footer>
 <script src="app.js"></script></body></html>

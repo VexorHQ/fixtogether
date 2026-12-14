@@ -3,7 +3,7 @@
  "short_name": "FixTogether",
  "start_url": ".",
  "display": "standalone",
- "background_color": "#F5F7FB",
+ "background_color": "#EEF4FF",
  "theme_color": "#155EEF",
  "description": "ASL-first housing repair case builder",
  "icons": [
@@ -13,5 +13,10 @@
    "type": "image/svg+xml",
    "purpose": "any"
   }
+ ],
+ "orientation": "portrait",
+ "categories": [
+  "utilities",
+  "productivity"
  ]
 }
