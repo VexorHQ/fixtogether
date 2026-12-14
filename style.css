@@ -672,3 +672,20 @@ input,select{min-height:42px}
 body.easy button,body.easy .chip,body.easy nav button{min-height:56px;padding:14px 20px;font-size:1.05em}
 body.easy .primary,body.easy #recognize,body.easy #structure,body.easy .stepNav .primary,body.easy #caseForm>button.primary{min-height:62px}
 body.easy .tools button{min-height:50px}
+
+/* v2.8 (Junes screenshot): camera/head frame LARGE again — never slim it.
+   The three step pills (1 Sign / 2 Contact / 3 Check & save) are the slim ones. */
+.frame{min-height:340px}
+.frame video{height:360px}
+.guide{inset:6% 18%}
+.steps{gap:6px;margin:6px 0 2px}
+.steps li button{min-height:34px;padding:4px 12px 4px 5px;font-size:13px;gap:6px}
+.steps b{width:22px;height:22px;font-size:12px}
+@media(max-width:820px){
+ .frame{min-height:320px}
+ .frame video{height:340px}
+ .guide{inset:6% 14%}
+ .steps li button{min-height:34px;padding:4px 8px 4px 4px;font-size:12.5px;gap:5px}
+ .steps b{width:21px;height:21px;font-size:11.5px}
+}
+body.easy .steps li button{min-height:48px;font-size:14.5px}
