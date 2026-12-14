@@ -39,3 +39,6 @@ Show-card full-screen “I am Deaf — please write or text” with arrival plan
 
 ## v1.3.0
 Mobile app shell: bottom tab bar (New / My cases / Show card / How) with icons, safe-area padding, compact hero on phones, installable PWA prompt, view transitions.
+
+## v1.4.0
+Full visual audit (20 screenshots, mobile+desktop, all views/modes): opaque header/tab bar (no text bleed), sticky save removed (was covering fields), panel top-bar clipped, heading focus ring fixed, badges/file inputs/search/how-list/easy-tap tab bar/contrast hero fixed, hero hidden on Cases/How.

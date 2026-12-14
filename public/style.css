@@ -258,3 +258,43 @@ body.contrast .showCard,body.contrast .photoBox,body.contrast .plainBox{backgrou
  body.calm .view{animation:none}
 }
 body.contrast .tabbar{background:#fff;border-color:#000;backdrop-filter:none}
+
+/* v1.4 visual audit fixes */
+header{background:rgba(248,250,253,.96)}
+.tabbar{background:rgba(255,255,255,.96)}
+section, .panel, h2{scroll-margin-top:150px}
+.panel{overflow:hidden}
+.panel::before{top:0;left:0;right:0;z-index:1}
+.commPrefs{border-left-width:6px}
+h2[tabindex="-1"]:focus{outline:none}
+.badge{border-radius:14px;line-height:1.35;max-width:100%;overflow-wrap:anywhere}
+input[type=file]{overflow:hidden}
+input[type=file]::file-selector-button{font:inherit;font-weight:700;border:1.5px solid var(--line);background:linear-gradient(135deg,#E3ECFF,#E0F5F6);border-radius:11px;padding:8px 14px;margin-right:10px;cursor:pointer;color:var(--ink)}
+.importLabel{display:block;width:100%}
+.importLabel input{display:block;width:100%;margin-top:6px}
+#view-cases .row{width:100%}
+#search,#filter{flex:1 1 220px;min-width:0}
+#view-how ol{padding-left:0}
+body[data-view="cases"] .hero,body[data-view="how"] .hero{display:none}
+#deleteCase{color:#B3261E;border-color:#F2B8B2;background:#FFF3F1}
+#confirmVisit{background:linear-gradient(135deg,#155EEF,#087E8B);color:#fff;border:0}
+.region{border-radius:14px}
+textarea{resize:vertical}
+.check input{width:24px;height:24px}
+.caseItem small{line-height:1.55;display:block;margin-top:5px}
+body.contrast .hero{background:#0B2A5B}
+body.contrast .brand{background:none;color:#000;-webkit-text-fill-color:#000}
+body.contrast header,body.contrast .tabbar{background:#fff}
+body.easy .tabbar button{min-height:62px;padding:7px 2px;font-size:13px}
+body.easy .tools button{min-height:52px;padding:10px 16px;font-size:15px}
+body.large .tools button{font-size:15px}
+@media(max-width:820px){
+ #caseForm .primary{position:static}
+ .tools{-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
+ .steps{-webkit-mask-image:linear-gradient(90deg,#000 90%,transparent);mask-image:linear-gradient(90deg,#000 90%,transparent)}
+ section,.panel,h2{scroll-margin-top:138px}
+ #search,#filter{flex:1 1 100%}
+ .packet label{display:flex;width:100%}
+ .row button{flex:1 1 auto}
+ .replyBtns button{flex:1 1 44%}
+}
