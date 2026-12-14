@@ -1,5 +1,5 @@
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-let stream,recorder,chunks=[],videoBlob=null,started=0,timerInt,selectedId=null;
+let stream,recorder,chunks=[],videoBlob=null,started=0,timerInt,selectedId=null,draftSource='typed by you',lowLines=0;const editedFields=new Set();
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const cases=()=>{try{const a=JSON.parse(localStorage.getItem('fixtogether-cases')||'[]');return Array.isArray(a)?a.filter(c=>c&&c.id&&c.issue).map(c=>({status:'Open',timeline:[],replies:[],...c,timeline:Array.isArray(c.timeline)?c.timeline:[],replies:Array.isArray(c.replies)?c.replies:[]})):[]}catch{return[]}};
 const saveCases=c=>localStorage.setItem('fixtogether-cases',JSON.stringify(c));
@@ -22,7 +22,7 @@ const b64=blob=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(S
 function showRegions(regions,source='IRIS 5 recognition'){
  $('#regions').innerHTML=regions.map(r=>{const conf=r.confidence==null?null:(r.confidence<=0?Math.exp(r.confidence):Math.min(1,r.confidence));const low=conf!=null&&conf<.6;
  return `<div class="region ${low?'low':''}"><b>${esc(r.text)}</b><br><small>${r.start!=null&&r.end!=null?Number(r.start).toFixed(1)+'–'+Number(r.end).toFixed(1)+'s · ':''}${source} · ${conf==null?'confidence not provided':'confidence '+Math.round(conf*100)+'%'}${low?' · please check this line':''}</small></div>`}).join('');
- $('#transcript').value=regions.map(r=>r.text).join(' ');
+ lowLines=regions.filter(r=>r.confidence!=null&&(r.confidence<=0?Math.exp(r.confidence):r.confidence)<.6).length;draftSource=source;$('#transcript').value=regions.map(r=>r.text).join(' ');
 }
 $('#recognize').onclick=async()=>{
  $('#regions').innerHTML='<p>Recognizing… short clips work best. This can take a minute.</p>';
@@ -40,35 +40,40 @@ $('#demoBtn').onclick=()=>{showRegions([
  {text:'It started on Tuesday and it is getting worse.',start:3.2,end:7.1,confidence:Math.log(.84)},
  {text:'Please book a repair visit this week. Text me when you arrive.',start:7.1,end:11.4,confidence:Math.log(.52)}],'Demo fixture — not recognition');
  $('#regions').insertAdjacentHTML('afterbegin','<p><b>Demo transcript — not recognition.</b></p>');structure()};
+const fieldNames=['issue','location','since','urgency','access','action','notes'];
+function renderEvidence(){const f=$('#caseForm');$('#evidence').innerHTML='<b>Where each field came from</b><ul>'+fieldNames.map(n=>{const v=f.elements[n].value.trim();const origin=!v?'not stated — will say so, never invented':editedFields.has(n)?'edited by you':draftSource;return `<li><b>${n}:</b> ${esc(v||'—')} <span class="badge">${esc(origin)}</span></li>`}).join('')+'</ul>'+(lowLines?`<p><b>${lowLines} low-confidence line(s)</b> need your check before confirming.</p>`:'')}
+fieldNames.forEach(n=>{$('#caseForm').elements[n].addEventListener('input',()=>{editedFields.add(n);$('#confirm').checked=false;renderEvidence()})});
+$('#transcript').addEventListener('input',()=>{$('#confirm').checked=false});
 function structure(){
  const t=$('#transcript').value.toLowerCase(),f=$('#caseForm');
- const set=(n,v)=>{if(v)f.elements[n].value=v};
+ const set=(n,v)=>{if(v&&!editedFields.has(n))f.elements[n].value=v};
  set('issue',/leak/.test(t)?'Ceiling leak':/heat|boiler|radiator/.test(t)?'Heating problem':/lock|door/.test(t)?'Door / lock problem':/water|tap|pipe/.test(t)?'Water / plumbing problem':'Repair needed');
  set('location',/kitchen/.test(t)?'Kitchen':/bathroom/.test(t)?'Bathroom':/bedroom/.test(t)?'Bedroom':'');
  set('since',/tuesday/.test(t)?'Since Tuesday, getting worse':'');
  set('urgency',/emergency|flood|fire|gas smell|smoke/.test(t)?'Emergency — call local emergency services first':/worse|urgent|soon/.test(t)?'Urgent':'Routine');
  set('access',/text me/.test(t)?'Text me on arrival':'');
- set('action',/appointment|visit|book/.test(t)?'Book a repair visit':'Arrange repair');
+ set('action',/appointment|visit|book/.test(t)?'Book a repair visit':'Arrange repair');renderEvidence();
 }
 $('#structure').onclick=structure;
 $('#caseForm').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);
  const c={id:'FT-'+Date.now().toString(36).toUpperCase(),created:new Date().toISOString(),status:'Open',
   issue:f.get('issue'),location:f.get('location'),since:f.get('since'),urgency:f.get('urgency'),access:f.get('access'),action:f.get('action'),notes:f.get('notes'),
-  transcript:$('#transcript').value,timeline:[{at:new Date().toISOString(),text:'Case confirmed by tenant'}],replies:[]};
- const all=cases();all.unshift(c);saveCases(all);selectedId=c.id;$('#saveMsg').textContent='Saved '+c.id+'. Open My cases to track replies.';e.target.reset();$('#confirm').checked=false};
+  transcript:$('#transcript').value,source:draftSource,lowConfidenceLines:lowLines,provenance:Object.fromEntries(fieldNames.map(n=>[n,!f.get(n)?'not stated':editedFields.has(n)?'edited by you':draftSource])),responseTargetHours:/Emergency/.test(f.get('urgency'))?4:f.get('urgency')==='Urgent'?24:f.get('urgency')==='Soon'?72:168,timeline:[{at:new Date().toISOString(),text:'Case confirmed by tenant'}],replies:[]};
+ const all=cases();all.unshift(c);try{saveCases(all)}catch{$('#saveMsg').textContent='Could not save: browser storage is full. Export or delete an old case first.';return}selectedId=c.id;$('#saveMsg').textContent='Saved '+c.id+'. Open My cases to track replies.';e.target.reset();$('#confirm').checked=false;editedFields.clear();lowLines=0;draftSource='typed by you';renderEvidence()};
 function renderCases(){
  const q=$('#search').value.toLowerCase(),st=$('#filter').value;
  const list=cases().filter(c=>(!st||c.status===st)&&(!q||(c.issue+' '+c.location).toLowerCase().includes(q)));
- $('#caseList').innerHTML=list.length?list.map(c=>`<button class="caseItem" data-id="${esc(c.id)}"><b>${esc(c.issue)}</b> · ${esc(c.location)} · ${esc(c.status)}<br><small>${c.id} · ${new Date(c.created).toLocaleString()}</small></button>`).join(''):'<p>No cases yet. Save a confirmed case first.</p>';
+ $('#caseList').innerHTML=list.length?list.map(c=>`<button class="caseItem" data-id="${esc(c.id)}"><b>${esc(c.issue)}</b> · ${esc(c.location)} · ${esc(c.status)}<br><small>${c.id} · ${new Date(c.created).toLocaleString()}${c.status==='Open'&&Date.now()-new Date(c.created)>(c.responseTargetHours||168)*36e5?' · <span class="badge overdue">reply overdue</span>':''}</small></button>`).join(''):'<p>No cases yet. Save a confirmed case first.</p>';
  $$('.caseItem').forEach(b=>b.onclick=()=>showCase(b.dataset.id));
  if(selectedId&&cases().some(c=>c.id===selectedId))showCase(selectedId);
 }
 $('#search').oninput=renderCases;$('#filter').onchange=renderCases;
-function landlordMessage(c){const u=(v)=>v||'not stated — please ask me';return `Hello, I am reporting a repair.\nIssue: ${c.issue}\nLocation: ${u(c.location)}\nSince: ${u(c.since)}\nUrgency: ${c.urgency}\nAccess: ${u(c.access)}\nRequested action: ${u(c.action)}${c.notes?'\nNotes: '+c.notes:''}\nCase reference: ${c.id}. Please reply in writing so I can review it in signed form.`}
+function landlordMessage(c,opts={}){const u=(v)=>v||'not stated — please ask me';return `Hello, I am reporting a repair.\nIssue: ${c.issue}\nLocation: ${u(c.location)}\nSince: ${u(c.since)}\nUrgency: ${c.urgency}${opts.access===false?'':'\nAccess: '+u(c.access)}\nRequested action: ${u(c.action)}${c.notes&&opts.notes!==false?'\nNotes: '+c.notes:''}${opts.transcript&&c.transcript?'\nWhat I signed (transcript): '+c.transcript:''}\nCase reference: ${c.id}. Please reply in writing so I can review it in signed form.`}
+function followUpMessage(c){const hrs=Math.max(0,Math.round((Date.now()-new Date(c.created))/36e5));return `Hello, following up on repair case ${c.id} (${c.issue}${c.location?', '+c.location:''}), reported ${hrs} hours ago with urgency ${c.urgency}. I have not received a written reply yet. Please reply in writing with the next step and a visit time so I can review it in signed form.`}
 function showCase(id){selectedId=id;const c=cases().find(x=>x.id===id);if(!c)return;const d=$('#caseDetail');d.hidden=false;
  d.innerHTML=`<h3>${esc(c.issue)} — ${esc(c.location)}</h3><p><b>${c.id}</b> · ${esc(c.status)} · ${esc(c.urgency)}</p>
- <p>Since: ${esc(c.since||'Unknown — not stated')}<br>Access: ${esc(c.access||'Unknown — ask tenant')}<br>Ask: ${esc(c.action||'Unknown')}<br>${esc(c.notes)}</p><p><b>Next step:</b> ${c.status==='Open'?'Landlord to reply':c.status==='Replied'?'Tenant to confirm visit or ask clarification':c.status==='Visit confirmed'?'Repair visit, then mark done':'None — case done'}</p>
- <h4>Message for the landlord</h4><p class="note">Grounded only in the confirmed case above. Copy and send it through your usual channel — FixTogether does not send it for you.</p><textarea id="landlordMsg" rows="6" readonly>${esc(landlordMessage(c))}</textarea><div class="row"><button id="copyMsg">Copy message</button><button id="askClarify">Ask for clarification</button></div>
+ <p><span class="badge">Source: ${esc(c.source||'typed by you')}</span> ${c.lowConfidenceLines?`<span class="badge overdue">${c.lowConfidenceLines} low-confidence line(s) checked by tenant</span>`:''} <span class="badge">Reply target: ${c.responseTargetHours||168}h</span></p><p>Since: ${esc(c.since||'Unknown — not stated')}<br>Access: ${esc(c.access||'Unknown — ask tenant')}<br>Ask: ${esc(c.action||'Unknown')}<br>${esc(c.notes)}</p><p><b>Next step:</b> ${c.status==='Open'?'Landlord to reply':c.status==='Replied'?'Tenant to confirm visit or ask clarification':c.status==='Visit confirmed'?'Repair visit, then mark done':'None — case done'}</p>
+ <h4>Sharing packet — you choose what leaves this device</h4><p class="note">Grounded only in the confirmed case above. Copying or exporting does <b>not</b> send anything; you send it through your usual channel.</p><div class="packet"><label class="check"><input type="checkbox" id="pktAccess" checked> Include access window</label><label class="check"><input type="checkbox" id="pktNotes" checked> Include notes</label><label class="check"><input type="checkbox" id="pktTranscript"> Include signed transcript</label></div><textarea id="landlordMsg" rows="6" readonly aria-label="Message preview">${esc(landlordMessage(c))}</textarea><div class="row"><button id="copyMsg">Copy message</button><button id="followUp">Draft follow-up (no reply yet)</button><button id="askClarify">Ask for clarification</button></div>
  <h4>Timeline</h4><ul class="timeline">${c.timeline.map(t=>`<li>${new Date(t.at).toLocaleString()} — ${esc(t.text)}</li>`).join('')}</ul>
  <h4>Landlord reply (English)</h4><textarea id="replyText" rows="3" placeholder="We can visit Thursday at 10am. Please confirm."></textarea>
  <div class="row"><select id="avatar" aria-label="Avatar"><option value="v2_subj1">Avatar 1</option><option value="v2_subj2">Avatar 2</option><option value="v2_subj3">Avatar 3</option></select>
@@ -77,6 +82,9 @@ function showCase(id){selectedId=id;const c=cases().find(x=>x.id===id);if(!c)ret
  <div id="replyOut" aria-live="polite">${c.replies.map(r=>`<div class="region"><b>Signed reply</b><br>${esc(r.text)}</div>`).join('')}</div>`;
  const update=fn=>{const all=cases(),x=all.find(y=>y.id===id);fn(x);saveCases(all);renderCases()};
  $('#copyMsg').onclick=async()=>{try{await navigator.clipboard.writeText($('#landlordMsg').value);$('#copyMsg').textContent='Copied'}catch{$('#landlordMsg').select();document.execCommand('copy')}};
+ const refreshPacket=()=>{$('#landlordMsg').value=landlordMessage(c,{access:$('#pktAccess').checked,notes:$('#pktNotes').checked,transcript:$('#pktTranscript').checked})};
+ ['pktAccess','pktNotes','pktTranscript'].forEach(i=>$('#'+i).onchange=refreshPacket);
+ $('#followUp').onclick=()=>{$('#landlordMsg').value=followUpMessage(c);$('#landlordMsg').focus()};
  $('#askClarify').onclick=()=>update(x=>{x.status='Replied';x.timeline.push({at:new Date().toISOString(),text:'Tenant asked the landlord for clarification'})});
  $('#confirmVisit').onclick=()=>update(x=>{x.status='Visit confirmed';x.timeline.push({at:new Date().toISOString(),text:'Tenant confirmed the visit'})});
  $('#doneCase').onclick=()=>update(x=>{x.status='Done';x.timeline.push({at:new Date().toISOString(),text:'Marked done'})});
