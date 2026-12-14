@@ -27,3 +27,6 @@ Field provenance panel (signed / edited by you / not stated), sharing packet con
 
 ## v0.4.0
 Trust & continuity: per-field provenance inside the saved case, reply due date with overdue hours, validated whole-file backup export/import (duplicates skipped, invalid files rejected whole), persisted large-text/contrast, focus-managed navigation, judge checklist. Bug fixes: record-again after camera stop, stale confirmation after re-structuring, default-urgency provenance, stored-ID validation/escaping, quota-safe updates, guarded status transitions with reopen.
+
+## v0.5.0
+Consent is per-clip (new recording/upload resets it), discard-video stops camera and revokes the clip, unconfirmed draft autosaves/restores on-device with explicit clear, visit date/time recorded on confirmation, clarification no longer fakes a landlord reply, signed replies never reopen a Done case, search covers notes/transcript/action.

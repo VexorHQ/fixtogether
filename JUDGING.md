@@ -11,3 +11,5 @@ Honest limits: recognition can err (names/numbers), no Deaf user testing yet, ca
 - v0.3.0: per-field provenance + low-confidence count saved on the case, sharing-packet opt-ins, urgency reply targets/overdue follow-up — JarvisAI ranking applied (evidence/uncertainty + sharing control).
 
 - v0.4.0: provenance in saved case, due/overdue, validated backup import, persisted display prefs, judge checklist, transition guards — JarvisAI review applied (schema-validated atomic import, auditable transitions, observable acceptance criteria).
+
+- v0.5.0: per-clip consent + discard, on-device draft recovery/clear, visit datetime, honest status transitions.

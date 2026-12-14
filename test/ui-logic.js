@@ -16,4 +16,9 @@ const m=mergeCases([{id:'FT-ONE1',issue:'A'}],[{id:'FT-ONE1',issue:'dup'},{id:'F
 assert.equal(m.added,1);assert.equal(m.skipped,2);assert.equal(m.cases.length,2);
 assert(src.includes('Turn camera on to record again')&&src.includes('Not validated with Deaf users')===false);
 assert(src.includes("$('#confirm').checked=false;\n const set=")||src.includes("confirm').checked=false"));
+assert(src.includes("$('#consent').checked=false")&&src.includes('Discard video')===false);
+assert(src.includes('fixtogether-draft')&&src.includes('Draft restored'));
+assert(!src.includes("x.status='Replied';x.timeline.push({at:new Date().toISOString(),text:'Tenant asked"));
+assert(src.includes("if(x.status==='Open')x.status='Replied'"));
+assert(sanitizeCase({id:'FT-V1',issue:'Leak',visitAt:'junk'}).visitAt==='');
 console.log('ui logic ok');
