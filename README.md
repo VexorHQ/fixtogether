@@ -57,3 +57,6 @@ Visual audit fixes (mobile screenshots, all views, before upload): step pills fi
 
 ## v2.0.0
 Submission loop closed (JarvisAI ranking): saving shows a confirmation card with case reference, status, urgency-based next step and chosen reply method, plus View/Copy actions. Every step has a Watch this step in ASL button (signed instructions via produce-sign beside written text; honest demo fallback). How view gains a 2-minute judge demo path. Icons remain SVG only, no emoji. Visual audit found and fixed: mobile Contact step was blank (stale CSS hid commPrefs on step 2), ASL step buttons duplicated across steps and floated above the step pills.
+
+## v2.1.0
+Show card redesigned modern: glass card, logo header, ear-off SVG badge (no emoji), gradient headline, preference rows as pills, full-width close. Contact step blank bug fixed in v2.0 verified live.
