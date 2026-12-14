@@ -87,3 +87,6 @@ JarvisAI proportion scale applied: camera frame stays large (330px mobile / 340p
 
 ## v3.0.1
 Full E2E audit (50 checks, fake camera): fixed CSP blocking photo-evidence blob previews on the local server, explicit "low confidence" wording on flagged lines, review/retake + consent hint after recording, visible message when a non-video or oversized file is rejected.
+
+## v3.1.0
+Full E2E audit 32/32 (Access toggles, demo transcript, draft/provenance, chips SVG, Contact, Show card, save reference, search, detail, camera record, desktop/mobile overflow 0). Fixes: hero spacing, Show card slimmer badge/full-height overlay, calmer tab hierarchy, server health version, cache-bust v3.1.0. Camera frame stays large (334x352 mobile); step pills slim (28-29px).
