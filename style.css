@@ -788,3 +788,10 @@ header{padding:6px 12px}
 .tabbar button:not([data-view="new"]){flex:.97}
 .tabbar button{min-height:50px;border-radius:14px}
 body.easy .tabbar button{min-height:60px}
+/* v3.2 resolution check */
+.resolutionBox{border:1px solid rgba(21,94,239,.18);border-radius:16px;padding:12px 14px;margin:10px 0;background:linear-gradient(180deg,rgba(255,255,255,.75),rgba(240,247,255,.65))}
+.resBtns button{min-height:38px;padding:7px 14px;border-radius:999px}
+.resBtns button[data-res="Fixed"]{background:#0B7A55;color:#fff;border-color:#0B7A55}
+.resBtns button[data-res="Partly fixed"]{background:#FFF4E0;border-color:#E8A33D;color:#7A4A00}
+.resBtns button[data-res="Not fixed"]{background:#FDECEA;border-color:#E4572E;color:#8F2D12}
+body.contrast .resolutionBox{background:#fff;border-color:#000}
