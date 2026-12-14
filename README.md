@@ -1,0 +1,23 @@
+# FixTogether
+ASL-first housing repair case builder. Sign a repair, check the structured draft, track the landlord reply in signed form beside the original text.
+
+## Run
+`node server.js` → http://localhost:4173
+Real API: `SIGN_SPEAK_API_KEY=... node server.js` (key stays server-side; never commit it).
+Without a key, labelled demo mode works and API calls return a clear 503.
+
+## Sign-Speak integration
+- `POST /api/recognize` → `https://api.sign-speak.com/recognize-sign`, base64 video, IRIS 5 model selectable (`iris.5.glimpse/glance/view/gaze`), housing hint, sentence regions with timing/confidence.
+- `POST /api/produce` → `https://api.sign-speak.com/produce-sign`, English reply, avatar selectable (`v2_subj1/2/3`), mp4 returned to the browser.
+- Consent required before recognition; video not stored by FixTogether; unconfirmed drafts are never sent.
+
+## Test
+`npm test`
+
+## Honest status
+Built as a hackathon prototype. API access opens 16 Dec 2026 08:00 ET; live recognition/production must be verified with the entrant key after activation, and the submission must declare which parts are new in the submission period. Demo transcript is labelled and is not recognition.
+
+## Hosting
+- Static demo (labelled demo mode): GitHub Pages from `public/` via the repo `docs/` mirror is not used; Pages serves the `gh-pages` branch containing `public/` contents.
+- Live API: deploy the repo root to Vercel (functions in `api/`, static in `public/`) or run `node server.js` anywhere; set `SIGN_SPEAK_API_KEY` in env only. See `API-DEC16.md`.
+- Judging map: `JUDGING.md` · Demo script: `DEMO.md`

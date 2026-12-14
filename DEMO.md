@@ -1,0 +1,8 @@
+# Demo walkthrough (≤3 minutes)
+
+1. (0:00) Problem in one line: repair portals assume voice calls and typing.
+2. (0:20) Sign/upload a short ASL repair clip, consent, choose IRIS 5 model, recognize. Point at region timing + the flagged low-confidence line. (Before 16 Dec: use the labelled demo and say so.)
+3. (1:00) Structured draft appears; edit one field, tick "It says what I meant", save. Nothing existed before confirmation.
+4. (1:30) My cases → grounded landlord message (unknowns explicit) → Copy.
+5. (2:00) Landlord reply in English → Show reply signed → avatar beside original text → Confirm visit → timeline.
+6. (2:40) Export JSON / print record. Close on honest limits.

@@ -1,0 +1,9 @@
+# Judging map — IRIS 5 (Impact 30 · Technical 25 · Innovation 20 · Accessibility/UX 15 · Demo 10)
+
+- Impact: Deaf tenants report repairs in ASL instead of voice portals; structured case + written landlord message creates a paper trail; unknowns stay explicit ("not stated — please ask me") instead of invented detail.
+- Technical: real server-side proxy to `recognize-sign` (4 IRIS 5 models, housing hint, region timing/confidence, low-confidence flagged) and `produce-sign` (avatar + original text); key server-only; contract tested against a mock upstream (`test/proxy-mock.js`) before key activation; honest 503/demo labelling without a key.
+- Innovation: not captions — a confirm-before-send repair case with timeline, grounded landlord message, signed reply, clarification loop, export/print record.
+- Accessibility/UX: ASL-first flow, consent before recognition, video not stored by FixTogether, large text, contrast, keyboard focus, skip link, aria-live, reduced motion, mobile layout, emergency guidance.
+- Demo: labelled demo transcript runs the full loop in under a minute; live API demo after 16 Dec activation.
+
+Honest limits: recognition can err (names/numbers), no Deaf user testing yet, cases are localStorage on one device, landlord sending is copy-and-send through the tenant's usual channel, not a replacement for interpreters or emergency services.
